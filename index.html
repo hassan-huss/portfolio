@@ -3,26 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hassan Al Hussein | Computer Engineering Student, Cybersecurity and Software Engineering</title>
-<meta name="description" content="Computer Engineering student at LIU. Software Engineering Intern at TechTalks (React, Java, Spring Boot, MySQL), web application security practice on TryHackMe and PortSwigger, and an Arduino firefighting robot. Open to cybersecurity and software engineering internships.">
+<title>Hassan Al Hussein | Computer Engineering Student, Cybersecurity</title>
+<meta name="description" content="Computer Engineering student at LIU focused on web application security. Credited reporter of a High-severity advisory in ssh-mcp-pro, former Software Engineering Intern at TechTalks, and builder of an Arduino firefighting robot.">
 <meta name="author" content="Hassan Al Hussein">
-<meta name="theme-color" content="#f3f4f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b5f7d">
 <link rel="canonical" href="https://hassan-huss.github.io/portfolio/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://hassan-huss.github.io/portfolio/">
 <meta property="og:site_name" content="Hassan Al Hussein">
 <meta property="og:title" content="Hassan Al Hussein | Cybersecurity and Software Engineering">
-<meta property="og:description" content="Computer Engineering student at LIU. Software engineering internship, web application security labs with public write-ups, and hardware projects.">
+<meta property="og:description" content="Computer Engineering student at LIU. A published security advisory, a software engineering internship, and a firefighting robot you can try in the page.">
 <meta property="og:image" content="https://hassan-huss.github.io/portfolio/qcare-dashboard-desktop.jpg">
 <meta property="og:image:alt" content="The QCare doctor dashboard Hassan built during his internship">
 <meta property="profile:first_name" content="Hassan">
 <meta property="profile:last_name" content="Al Hussein">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hassan Al Hussein | Cybersecurity and Software Engineering">
-<meta name="twitter:description" content="Computer Engineering student at LIU. Software engineering internship, web security labs with public write-ups, and hardware projects.">
-<meta name="twitter:image" content="https://hassan-huss.github.io/portfolio/qcare-dashboard-desktop.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f4bd8'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='monospace' font-size='22' font-weight='700' fill='%23fbfbfa'%3Eh%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5f7d'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='monospace' font-size='22' font-weight='700' fill='%23fbfbfa'%3Eh%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +28,7 @@
   "email": "mailto:hassanelhussein2090@gmail.com",
   "jobTitle": "Computer Engineering Student",
   "address": { "@type": "PostalAddress", "addressLocality": "Tripoli", "addressCountry": "LB" },
-  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Lebanese International University" },
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Lebanese International University" },
   "knowsAbout": ["Cybersecurity", "Web Application Security", "Software Engineering", "Java", "Spring Boot", "React", "MySQL", "Arduino"],
   "sameAs": [
     "https://github.com/hassan-huss",
@@ -41,627 +37,403 @@
   ]
 }
 </script>
+<script>
+  // set the theme before the page paints: saved choice first, then the system setting
+  (() => {
+    let t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+    document.documentElement.classList.add('js');
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
 <style>
+  /* colours come from the robot: Arduino blue, wheel yellow, sensor-board red */
   :root{
-    --bg:#f3f4f2;
-    --surface:#fbfbfa;
-    --ink:#15171a;
-    --ink-2:#4a4f57;
-    --ink-3:#656b74;
-    --line:#dcdfe0;
-    --accent:#2f4bd8;
-    --accent-soft:rgba(47,75,216,.07);
-    --code-bg:#e9ebee;
-    --shadow:0 20px 50px -30px rgba(21,23,40,.28);
-    --sans:'Hanken Grotesk',system-ui,sans-serif;
-    --mono:'JetBrains Mono',ui-monospace,monospace;
-    --r-lg:14px;
-    --r-md:10px;
-    --r-sm:6px;
+    --bg:#f5f8f9; --surface:#fff; --ink:#10242c; --ink-2:#435962; --line:#cfdadf;
+    --blue:#0b5f7d; --link:#0b5f7d; --yellow:#ffd21f; --on-yellow:#10242c;
+    --red:#c2261f; --red-bg:#fdeceb; --ok:#17713f; --ok-bg:#e6f4ec;
+    --floor:#e3ebee; --grid:#d3dee2;
+    --sans:'Archivo',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+    color-scheme:light;
   }
-  @media (prefers-color-scheme:dark){
-    :root{
-      --bg:#111316;
-      --surface:#171a1e;
-      --ink:#eceef1;
-      --ink-2:#a9afb8;
-      --ink-3:#8b929c;
-      --line:#262a30;
-      --accent:#8ea0ff;
-      --accent-soft:rgba(142,160,255,.09);
-      --code-bg:#1f2328;
-      --shadow:0 20px 50px -30px rgba(0,0,0,.6);
-    }
+  [data-theme=dark]{
+    --bg:#0d1f27; --surface:#142b35; --ink:#eaf2f5; --ink-2:#a9bec7; --line:#2b4550;
+    --blue:#0a4c65; --link:#7fd0ea;
+    --red:#ff9d95; --red-bg:#43201f; --ok:#7fdca6; --ok-bg:#153b2a;
+    --floor:#17323d; --grid:#21414d;
+    color-scheme:dark;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  img{display:block;max-width:100%}
-  ::selection{background:var(--accent);color:var(--bg)}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
-  code,.mono{font-family:var(--mono)}
-  h1,h2,h3{text-wrap:balance}
-  p,li,dd{text-wrap:pretty}
-  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  [id]{scroll-margin-top:80px}
-
-  /* skip link */
-  .skip{position:absolute;left:16px;top:-60px;z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;transition:top .2s}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  img,svg{display:block;max-width:100%}
+  img{height:auto}
+  code,pre,.rule{font-variant-ligatures:none}
+  ul,ol{list-style:none}
+  a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+  a:hover{text-decoration-thickness:2px}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:2px}
+  h1,h2,h3{font-stretch:118%;font-weight:750;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+  h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+  h3{font-size:1.25rem;letter-spacing:-.01em;line-height:1.25}
+  p{text-wrap:pretty}
+  [id]{scroll-margin-top:84px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .soft{color:var(--ink-2)}
+  .skip{position:absolute;left:16px;top:-70px;z-index:30;background:var(--yellow);color:var(--on-yellow);padding:10px 16px;font-weight:650}
   .skip:focus{top:12px}
 
   /* nav */
-  .site-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .site-nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
-  .logo{font-family:var(--mono);font-size:.9rem;font-weight:500;text-decoration:none;margin-right:auto}
-  .logo span{color:var(--accent)}
-  .site-nav ul{display:flex;gap:24px;list-style:none}
-  .site-nav ul a{text-decoration:none;font-size:.92rem;color:var(--ink-2);transition:color .2s;padding:4px 0;border-bottom:1.5px solid transparent}
-  .site-nav ul a:hover{color:var(--ink)}
-  .site-nav ul a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
-  .nav-cv{padding:8px 14px;font-size:.88rem}
-  .menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-size:1.2rem;cursor:pointer}
-
-  /* buttons */
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--ink);transition:transform .15s ease,background .2s,color .2s,border-color .2s}
-  .btn:active{transform:translateY(1px)}
-  .btn-solid{background:var(--ink);color:var(--bg)}
-  .btn-solid:hover{background:var(--accent);border-color:var(--accent)}
-  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-  .btn-ghost:hover{border-color:var(--ink)}
-  .text-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:500;font-size:.9rem;text-decoration:none}
-  .text-link:hover{text-decoration:underline}
-
-  /* shared small pieces */
-  .eyebrow{font-size:.86rem;font-weight:600;color:var(--accent);margin-bottom:12px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
-  .chips li{font-family:var(--sans);font-size:.84rem;font-weight:500;padding:5px 13px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);background:var(--bg)}
-  .ticks{list-style:none}
-  .ticks li{position:relative;padding-left:22px;color:var(--ink-2);font-size:.95rem;margin-top:8px}
-  .ticks li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
-  .ticks b{color:var(--ink);font-weight:600}
+  .site-nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
+  .site-nav .wrap{display:flex;align-items:center;gap:26px;height:64px}
+  .site-nav a{color:#fff;text-decoration:none}
+  .site-nav :focus-visible,.hero-text :focus-visible,.strip :focus-visible{outline-color:var(--yellow)}
+  .logo,.nav-btn{white-space:nowrap}
+  .logo{font-weight:750;font-stretch:118%;margin-right:auto}
+  .site-nav ul{display:flex;gap:24px}
+  .site-nav ul a{font-size:.95rem;padding:6px 0;border-bottom:3px solid transparent}
+  .site-nav ul a:hover{border-color:rgba(255,255,255,.5)}
+  .site-nav ul a[aria-current=true]{border-color:var(--yellow)}
+  .nav-btn{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:4px;padding:6px 12px;font-size:.9rem;min-height:38px}
+  .nav-btn:hover{background:rgba(255,255,255,.14)}
+  .menu-btn{display:none}
+  html:not(.js) .theme-btn{display:none}
 
   /* hero */
-  .hero{padding:80px 0 88px;display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
-  .hero h1{font-size:clamp(2.6rem,5.4vw,4.2rem);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin-bottom:14px}
-  .role{font-size:clamp(1.1rem,1.8vw,1.3rem);font-weight:600;color:var(--ink);margin-bottom:20px;letter-spacing:-.01em}
-  .role .sep{color:var(--ink-3);font-weight:400;margin:0 .4em}
-  @media (min-width:481px){.role .nw{white-space:nowrap}}
-  @media (max-width:480px){.role .nw{display:block}.role .sep{display:none}}
-  .nav-cv{padding:7px 12px}
-  .hero-copy{font-size:1.08rem;color:var(--ink-2);max-width:54ch;margin-bottom:32px}
-  .hero-copy b{color:var(--ink);font-weight:600}
-  .ctas{display:flex;gap:12px;flex-wrap:wrap}
-  .profiles{display:flex;flex-wrap:wrap;gap:20px;margin-top:26px;list-style:none}
-  .profiles a{display:inline-flex;align-items:center;gap:7px;color:var(--ink-2);text-decoration:none;font-size:.92rem;font-weight:500}
-  .profiles a:hover{color:var(--accent)}
-  .profiles i{font-size:1.15rem}
+  .hero-band{background:var(--blue);color:#fff}
+  .hero{display:grid;grid-template-columns:1fr minmax(0,500px);gap:64px;align-items:center;padding-top:64px;padding-bottom:64px}
+  .hero h1{font-size:clamp(2.7rem,6vw,4.9rem);line-height:.96;font-stretch:125%;font-weight:800;letter-spacing:-.035em}
+  .role{font-size:1.2rem;font-weight:600;margin:20px 0 14px}
+  .hero-text>p:not(.role){max-width:52ch;color:#e0eef3}
+  .hero-text a{color:#fff}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 22px}
+  .btn{display:inline-block;padding:12px 20px;border-radius:4px;font-weight:650;text-decoration:none;border:2px solid var(--link);color:var(--link)}
+  .btn:hover{background:var(--link);color:var(--bg)}
+  .btn-main,.hero-text .btn-main{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)}
+  .btn-main:hover,.hero-text .btn-main:hover{background:#ffe06a;border-color:#ffe06a;color:var(--on-yellow)}
+  .hero-text .btn-line{border-color:rgba(255,255,255,.7)}
+  .hero-text .btn-line:hover{background:#fff;color:#0b5f7d}
+  .profiles{display:flex;flex-wrap:wrap;gap:8px 22px}
+  .strip{border-top:1px solid rgba(255,255,255,.28)}
+  .strip dl{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;padding-top:22px;padding-bottom:26px}
+  .strip dt{font-size:.9rem;color:#c7e0e9}
+  .strip dd{font-weight:600;line-height:1.4}
 
-  .hero{padding-bottom:48px}
-  .hero-note{box-shadow:var(--shadow)}
-  .glance{padding:0;margin-bottom:88px;overflow:hidden}
-  .strip{display:grid;grid-template-columns:repeat(4,1fr)}
-  .strip div{padding:20px 22px;border-left:1px solid var(--line)}
-  .strip div:first-child{border-left:none}
-  .strip dt{font-size:.84rem;font-weight:500;color:var(--ink-3);margin-bottom:4px}
-  .strip dd{font-size:.95rem;font-weight:600;line-height:1.35}
-  .strip dd small{display:block;color:var(--ink-2);font-size:.85rem;font-weight:400;margin-top:4px}
-  .dl div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
-  .dl div:first-child{border-top:none}
-  .dl dt{font-size:.86rem;font-weight:500;color:var(--ink-3);padding-top:1px}
-  .dl dd{font-size:.95rem}
-  .dl dd small{display:block;color:var(--ink-2);font-size:.86rem}
-  .status{display:inline-flex;align-items:flex-start;gap:8px;font-weight:600}
-  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:#1f9d55;flex:none;margin-top:.45em}
+  /* IDOR demo */
+  .demo{background:var(--surface);color:var(--ink);border-radius:6px;padding:24px;min-width:0}
+  .demo h2{font-size:1.35rem;margin-bottom:6px}
+  .demo>p{font-size:.97rem;color:var(--ink-2)}
+  .demo b{color:var(--ink)}
+  .req{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0 12px;font-family:var(--mono);font-size:.95rem}
+  .stepper{display:inline-flex;border:2px solid var(--link);border-radius:4px;overflow:hidden}
+  .stepper button{width:40px;height:40px;border:0;background:var(--link);color:var(--surface);font-size:1.2rem;font-weight:700}
+  .stepper button:hover{filter:brightness(1.12)}
+  .stepper input{width:58px;border:0;background:none;text-align:center;font-weight:700;appearance:textfield;-moz-appearance:textfield}
+  .stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none}
+  .res{border-left:6px solid var(--ok);background:var(--ok-bg);padding:14px 16px;min-height:178px}
+  .res[data-state=leak]{border-color:var(--red);background:var(--red-bg)}
+  .res[data-state=none]{border-color:var(--ink-2);background:var(--bg)}
+  .res .code{font-family:var(--mono);font-weight:700;font-size:.92rem}
+  .res pre{font:400 .86rem/1.55 var(--mono);margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .res .verdict{font-size:.95rem;font-weight:600;line-height:1.4}
+  .res[data-state=leak] .verdict,.res[data-state=leak] .code{color:var(--red)}
+  .res[data-state=ok] .code,.res[data-state=blocked] .code{color:var(--ok)}
+  .fix{display:flex;gap:12px;align-items:center;margin-top:16px;cursor:pointer;font-weight:650}
+  .fix input{appearance:none;width:48px;height:28px;border-radius:14px;background:var(--ink-2);position:relative;flex:none;cursor:pointer;transition:background .2s}
+  .fix input::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--surface);top:4px;left:4px;transition:transform .2s}
+  .fix input:checked{background:var(--ok)}
+  .fix input:checked::after{transform:translateX(20px)}
+  .rule{font:400 .82rem/1.5 var(--mono);font-variant-ligatures:none;color:var(--ink-2);margin-top:8px;overflow-wrap:anywhere}
+  .rule.off{text-decoration:line-through;opacity:.8}
+  .demo .more{margin-top:14px;font-size:.92rem}
 
   /* sections */
-  section{padding:96px 0;border-top:1px solid var(--line)}
-  h2{font-size:clamp(1.8rem,3.2vw,2.4rem);letter-spacing:-.03em;line-height:1.12;margin-bottom:14px;max-width:24ch}
-  .lead{color:var(--ink-2);max-width:62ch;margin-bottom:44px}
-  .sub-h{font-size:1.25rem;letter-spacing:-.015em;margin-bottom:6px}
+  section{padding:96px 0}
+  section+section{border-top:1px solid var(--line)}
+  .intro{max-width:64ch;margin-top:16px;font-size:1.12rem;color:var(--ink-2)}
+  .facts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+  .facts dt{color:var(--ink-2)}
+  .facts dd{font-weight:550}
 
-  /* skills */
-  .skills{border-top:1px solid var(--line)}
-  .skill-row{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
-  .skill-row h3{font-size:1.02rem;letter-spacing:-.01em;margin-bottom:4px}
-  .skill-row p{font-size:.86rem;color:var(--ink-3)}
-
-  /* featured projects */
-  .featured{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:20px}
-  .proj{display:flex;flex-direction:column;padding:26px 28px;transition:border-color .2s}
-  .proj:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-  .proj.lead-proj{grid-row:span 2;padding:0;overflow:hidden}
-  .proj.lead-proj .proj-body{padding:26px 28px;display:flex;flex-direction:column;flex:1}
-  .proj-shot{border-bottom:1px solid var(--line);background:var(--bg)}
-  .proj-shot img{width:100%;height:auto}
-  .proj .kind{font-size:.86rem;font-weight:500;color:var(--ink-3);margin-bottom:8px}
-  .proj h3{font-size:1.35rem;letter-spacing:-.02em;margin-bottom:6px}
-  .proj .one{color:var(--ink-2);font-size:.97rem;margin-bottom:14px}
-  .proj .ticks{margin:4px 0 18px}
-  .proj-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+  /* advisory */
+  .cmd{display:grid;grid-template-columns:auto 1fr;margin:44px 0 40px;font-family:var(--mono)}
+  .cmd code{font:700 clamp(1.5rem,6.2vw,4.6rem)/1.2 var(--mono);letter-spacing:-.03em;white-space:pre;padding-bottom:10px;border-bottom:8px solid var(--ok)}
+  .cmd code+code{border-color:var(--red);color:var(--red)}
+  .cmd p{font:600 1.05rem/1.35 var(--sans);padding-top:12px;color:var(--ok)}
+  .cmd p+p{color:var(--red)}
+  .two{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:start}
+  .two p+p{margin-top:14px}
+  .two .btn{margin-top:24px}
+  @media (prefers-reduced-motion:no-preference){
+    .js .cmd code{border-image:none;transition:clip-path .5s ease-out}
+    .js .cmd:not(.seen) code{clip-path:inset(0 100% 0 0)}
+    .js .cmd code+code{transition-delay:.55s;transition-duration:.9s}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
   /* experience */
-  .exp-head{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:baseline;margin-bottom:8px}
-  .exp-head h3{font-size:1.5rem;letter-spacing:-.02em}
-  .exp-head .when{font-size:.9rem;font-weight:500;color:var(--ink-3)}
-  .exp-org{color:var(--ink-2);margin-bottom:28px}
-  .exp-org b{color:var(--ink)}
-  .exp-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
-  .exp-side .dl{margin-top:4px}
-  .did{list-style:none}
-  .did li{padding:16px 0 16px 34px;position:relative;border-top:1px solid var(--line);color:var(--ink-2)}
-  .did li:last-child{border-bottom:1px solid var(--line)}
-  .did li i{position:absolute;left:0;top:19px;color:var(--accent);font-size:1.1rem}
-  .did b{color:var(--ink);font-weight:600}
-  .proj-label{font-size:.86rem;font-weight:500;color:var(--ink-3);margin-bottom:6px}
-  .shots{margin-top:48px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
-  .shots-row{display:grid;grid-template-columns:1.754fr .5635fr;gap:1px;background:var(--line)}
-  .shots-row img{width:100%;height:auto}
-  .shots figcaption,.schematic figcaption,.robot figcaption{font-size:.85rem;color:var(--ink-3);padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
-
-  /* security */
-  .facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-bottom:40px;background:var(--surface)}
-  .fact{padding:24px 26px;border-right:1px solid var(--line);display:block;text-decoration:none}
-  .fact:last-child{border-right:none}
-  .fact strong{display:block;font-size:1.75rem;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px;font-variant-numeric:tabular-nums}
-  .fact span{color:var(--ink-2);font-size:.9rem}
-  .fact strong span{font-size:inherit;color:inherit}
-  a.fact{transition:background .2s}
-  a.fact:hover{background:var(--accent-soft)}
-  a.fact:hover strong{color:var(--accent)}
-  .fact i{color:var(--accent);font-size:.85em;vertical-align:-1px}
-
-  .sec-intro{margin-bottom:20px}
-  .method{display:grid;grid-template-columns:1fr 1.2fr;gap:8px 40px;align-items:start;align-content:start}
-  .method blockquote{margin-top:0}
-  .method figure{grid-column:2;grid-row:1 / span 2}
-  .about-facts{padding:26px 28px}
-  .note{padding:26px 28px;position:relative}
-  .note-path{font-size:.84rem;color:var(--ink-3);margin-bottom:14px;display:flex;align-items:center;gap:6px;overflow-wrap:anywhere}
-  .note h3{font-size:1.25rem;letter-spacing:-.02em;margin-bottom:8px}
-  .note p{color:var(--ink-2);font-size:.96rem;margin-bottom:16px}
-  .note table{width:100%;border-collapse:collapse;font-size:.86rem}
-  .note td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
-  .note td:first-child{font-weight:600;width:40%;padding-right:12px}
-  .note-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.88rem;color:var(--accent);text-decoration:none;font-weight:500}
-  .note-link:hover{text-decoration:underline}
-  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px}
-  .tab{font-size:.92rem;font-weight:600;color:var(--ink-3);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:6px 12px 10px;cursor:pointer;transition:color .2s,border-color .2s}
-  .tab:first-child{padding-left:0}
-  .tab:hover{color:var(--ink)}
-  .tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
-  .panels{display:grid}
-  .panel{grid-area:1/1}
-  .panel[hidden]{display:block;visibility:hidden}
-
-  .method{padding:26px 28px;background:var(--accent-soft)}
-  .method h3{font-size:1.25rem;letter-spacing:-.02em;margin-bottom:8px}
-  .method > p{color:var(--ink-2);font-size:.96rem}
-  .method blockquote{font-weight:600;font-size:1.08rem;line-height:1.4;letter-spacing:-.01em;margin:18px 0 8px;padding-left:14px;border-left:2px solid var(--accent)}
-  .method figcaption{color:var(--ink-2);font-size:.9rem;padding-left:16px}
-
-  .groups{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .group{padding:24px 26px}
-  .group .src{font-size:.84rem;font-weight:500;color:var(--ink-3);margin-bottom:6px}
-  .group h3{font-size:1.2rem;letter-spacing:-.02em;margin-bottom:4px}
-  .lessons{list-style:none}
-  .lessons li{padding:14px 0;border-top:1px solid var(--line)}
-  .lessons li:first-child{border-top:none;padding-top:8px}
-  .lessons li:last-child{padding-bottom:0}
-  .lessons p{color:var(--ink-2);font-size:.94rem;margin-bottom:6px}
-  .lessons a{display:inline-flex;align-items:center;gap:5px;margin-right:16px;color:var(--accent);font-size:.85rem;font-weight:500;text-decoration:none}
-  .lessons a:hover{text-decoration:underline}
-  .sec-foot{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .when{color:var(--ink-2);margin-top:12px}
+  .work{margin-top:44px;border-top:3px solid var(--ink)}
+  .work li{display:grid;grid-template-columns:280px 1fr;gap:32px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .work p{color:var(--ink-2);max-width:68ch}
+  .shots{margin-top:44px}
+  .shots div{display:grid;grid-template-columns:1.754fr .5635fr;gap:16px}
+  .shots img{border:1px solid var(--line)}
+  figcaption{font-size:.92rem;color:var(--ink-2);margin-top:10px;max-width:80ch}
 
   /* robot */
-  .robot{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
-  .robot figure{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line)}
+  .sim{margin-top:40px}
+  .arena{width:100%;background:var(--floor);cursor:crosshair;user-select:none;-webkit-user-select:none}
+  .arena .flame{cursor:grab;touch-action:none}
+  .arena .flame:focus{outline:none}
+  .arena .flame:focus-visible .ring{stroke:var(--link)}
+  .panel{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-top:0;padding:18px 22px}
+  .sensors{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .sensors span{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:5px}
+  .sensors output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .bar{height:10px;background:var(--floor)}
+  .bar i{display:block;height:100%;background:var(--yellow);transform-origin:left;transform:scaleX(0)}
+  .state{font-weight:650;grid-column:1}
+  .panel .btn{grid-column:2;grid-row:1 / span 2;background:none}
+  .panel .btn:hover{background:var(--link)}
+  .robot{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;margin-top:56px;align-items:start}
   .photo{position:relative}
-  .photo img{width:100%;height:auto}
-  .marker,.legend .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--surface);border:1.5px solid var(--accent);color:var(--accent);font-family:var(--mono);font-size:.74rem;font-weight:500}
-  .marker{position:absolute;transform:translate(-50%,-50%);box-shadow:0 4px 12px -4px rgba(21,23,26,.5)}
-  .legend{list-style:none}
-  .legend li{display:grid;grid-template-columns:26px 1fr;gap:16px;align-items:start;padding:14px 0;border-top:1px solid var(--line);color:var(--ink-2)}
-  .legend li:last-child{border-bottom:1px solid var(--line)}
-  .legend b{color:var(--ink);font-weight:600}
-  .schematic{margin:44px 0 48px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
-  .schematic img{width:100%;height:auto;background:#fbfbfa}
-  .case-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-  .case-cols h3{font-size:1.1rem;letter-spacing:-.015em;margin-bottom:6px}
-  .plain{list-style:none}
-  .plain li{padding:10px 0;border-top:1px solid var(--line);color:var(--ink-2);font-size:.94rem}
-  .plain b{color:var(--ink);font-weight:600}
+  .marker,.num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--on-yellow);font-weight:750;font-size:.88rem;flex:none}
+  .marker{position:absolute;transform:translate(-50%,-50%);border:2px solid #10242c}
+  .legend li{display:flex;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+  .lessons{margin-top:28px}
+  .lessons p{margin-top:8px;color:var(--ink-2)}
+  details{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+  summary{cursor:pointer;font-weight:650;color:var(--link)}
+  details img{margin-top:14px;background:#fff}
 
-  /* education and credentials */
-  .creds{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .creds .card{padding:26px 28px}
-  .creds .wide{grid-column:1 / -1}
-  .cred-h{display:flex;align-items:center;gap:10px;font-size:1.15rem;letter-spacing:-.015em;margin-bottom:4px}
-  .cred-h i{color:var(--accent)}
-  .cred-note{font-size:.86rem;color:var(--ink-3);margin-bottom:12px}
-  .certs{width:100%;border-collapse:collapse;font-size:.94rem}
-  .certs th{font-size:.84rem;font-weight:500;color:var(--ink-3);text-align:left;padding:8px 12px 10px 0}
-  .certs td{padding:13px 12px 13px 0;border-top:1px solid var(--line);vertical-align:top}
-  .certs td:first-child{font-weight:600}
-  .certs td:nth-child(2){color:var(--ink-2)}
-  .certs code{background:var(--code-bg);padding:1px 6px;border-radius:4px;font-size:.8rem}
-  .path-list{list-style:none}
-  .path-list li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:.94rem;color:var(--ink-2)}
-  .path-list li:first-child{border-top:none}
-  .path-list b{color:var(--ink);font-weight:600}
-  .badge{font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:var(--r-sm);border:1px solid var(--line);white-space:nowrap;align-self:start;margin-top:2px}
-  .badge.done{color:#1a7f47;border-color:color-mix(in srgb,#1a7f47 35%,var(--line))}
-  .badge.now{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
-  @media (prefers-color-scheme:dark){.badge.done{color:#5fcf8f;border-color:color-mix(in srgb,#5fcf8f 30%,var(--line))}}
+  /* labs */
+  .idea{font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:650;font-stretch:110%;line-height:1.3;letter-spacing:-.01em;max-width:34em;margin:40px 0;padding-left:22px;border-left:8px solid var(--yellow)}
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  .notes article{padding:26px 0;border-top:1px solid var(--line)}
+  .notes p{margin:8px 0 10px;color:var(--ink-2)}
+  .notes a+a{margin-left:18px}
+  .results{margin:20px 0 32px;border-top:3px solid var(--ink)}
+  .results li{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+  .results strong{font-size:1.45rem;font-stretch:118%;font-weight:750;letter-spacing:-.02em}
+  .row{display:flex;flex-wrap:wrap;gap:12px}
 
-  /* about + contact */
-  .about{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
-  .about .lead{margin-bottom:14px}
-  .about .lead b{color:var(--ink);font-weight:600}
-  .contact h2{max-width:26ch}
-  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .block-h{font-size:1.35rem;letter-spacing:-.02em;margin:72px 0 6px}
-  .block-note{color:var(--ink-3);font-size:.94rem;margin-bottom:20px}
-  .project + .project{margin-top:96px}
-  .overview{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;padding:30px 32px;align-items:start}
-  .overview .kind{font-size:.86rem;font-weight:500;color:var(--ink-3);margin-bottom:6px}
-  .overview .one{color:var(--ink-2);margin-bottom:16px}
-  .proj-title{font-size:1.8rem;letter-spacing:-.025em;margin-bottom:8px}
-  .project .block-h{margin-top:44px;margin-bottom:12px}
-  .feats{border-top:1px solid var(--line)}
-  .feat{display:grid;grid-template-columns:240px 1fr;gap:32px;padding:22px 0;border-bottom:1px solid var(--line)}
-  .feat h5{font-size:1.05rem;letter-spacing:-.01em}
-  .feat .layer{font-size:.86rem;color:var(--ink-3)}
-  .feat p{color:var(--ink-2);font-size:.95rem}
-  .feat p + p{margin-top:6px}
-  .feat b{color:var(--ink);font-weight:600}
-  .project .robot{margin-top:44px}
-  footer{padding:32px 0 48px;color:var(--ink-3);font-size:.85rem;border-top:1px solid var(--line)}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a{color:var(--ink-2);text-decoration:none}
-  footer a:hover{color:var(--accent)}
+  /* background */
+  .bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 64px;margin-top:44px}
+  .bg-grid h3{margin-bottom:12px}
+  .list li{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid var(--line)}
+  .list span:last-child{color:var(--ink-2);text-align:right;flex:none}
+  .list code{font-family:var(--mono);font-size:.84rem;display:block;color:var(--ink-2)}
+  .list span.done:last-child{color:var(--ok);font-weight:600}
 
-  /* motion: subtle reveal, only with JS and only when motion is allowed */
-  @media (prefers-reduced-motion:no-preference){
-    .js .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
-    .js .reveal.in{opacity:1;transform:none}
-    .panel:not([hidden]){animation:rise .4s cubic-bezier(.16,1,.3,1) both}
-    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  }
+  .contact{background:var(--blue);color:#fff;border:0!important}
+  .contact .intro{color:#e0eef3}
+  .contact .row{margin-top:28px;align-items:center;gap:14px 24px}
+  .contact a:not(.btn){color:#fff}
+  .contact :focus-visible{outline-color:var(--yellow)}
+  .contact .foot{margin-top:72px;display:flex;justify-content:space-between;font-size:.92rem;color:#c7e0e9}
+  .contact{padding-bottom:36px}
 
-  @media (max-width:1024px){
-    .strip{grid-template-columns:1fr 1fr}
-    .strip div:nth-child(3){border-left:none}
-    .strip div:nth-child(n+3){border-top:1px solid var(--line)}
-    .site-nav ul{gap:18px}
-    .facts{grid-template-columns:1fr 1fr}
-    .fact:nth-child(2){border-right:none}
-    .fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
-    .skill-row{grid-template-columns:200px 1fr;gap:24px}
-  }
-
-  @media (max-width:900px){
-    .wrap{padding:0 16px}
-    .menu-btn{display:inline-flex}
+  @media (max-width:1000px){
+    .menu-btn{display:block}
+    html:not(.js) .menu-btn{display:none}
     .site-nav .wrap{gap:10px}
-    .site-nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;padding:8px 16px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
-    .site-nav ul.open{display:flex}
-    .site-nav ul a{display:block;padding:12px 0;font-size:1rem;color:var(--ink);border-bottom:none}
-    .site-nav ul li + li{border-top:1px solid var(--line)}
-    .hero{grid-template-columns:1fr;padding:48px 0 40px;gap:40px}
-    .glance{margin-bottom:64px}
-    .method{grid-template-columns:1fr}
-    .method figure{grid-column:auto;grid-row:auto}
-    .method blockquote{margin-top:10px}
-    section{padding:64px 0}
-    .skill-row{grid-template-columns:1fr;gap:10px;padding:18px 0}
-    .featured{grid-template-columns:1fr}
-    .proj.lead-proj{grid-row:auto}
-    .proj,.proj.lead-proj .proj-body,.note,.method,.group,.creds .card,.about-facts,.overview{padding:22px 20px}
-    .exp-head{grid-template-columns:1fr}
-    .overview,.feat{grid-template-columns:1fr;gap:20px}
-    .feat{gap:6px}
-    .exp-grid,.sec-intro,.groups,.robot,.creds,.about{grid-template-columns:1fr;gap:28px}
-    .groups,.sec-intro,.creds{gap:16px}
-    .creds .wide{grid-column:auto}
-    .case-cols{grid-template-columns:1fr;gap:28px}
-    .shots{margin-top:36px}
-    .shots-row{grid-template-columns:1fr;background:var(--surface)}
-    .shots-row img:last-child{width:min(240px,70%);margin:16px auto;border:1px solid var(--line);border-radius:12px}
-    .schematic{margin:32px 0 36px}
-    .marker{width:22px;height:22px;font-size:.68rem}
-    .dl div{grid-template-columns:84px 1fr}
-    .certs thead{display:none}
-    .certs tr{display:block;border-top:1px solid var(--line);padding:12px 0}
-    .certs tr:first-child{border-top:none;padding-top:4px}
-    .certs td{display:block;border-top:none;padding:2px 0}
-    .certs td:empty{display:none}
+    .js .site-nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--blue);padding:4px 32px 18px;border-top:1px solid rgba(255,255,255,.28)}
+    .js .site-nav ul.open{display:block}
+    .site-nav ul a{display:inline-block;padding:11px 0 7px;font-size:1.05rem}
+    .hero{grid-template-columns:1fr;gap:44px;padding-top:44px;padding-bottom:44px}
+    .two,.robot{grid-template-columns:1fr;gap:36px}
   }
-  @media (max-width:480px){
-    .strip{grid-template-columns:1fr}
-    .strip div{border-left:none;border-top:1px solid var(--line)}
-    .strip div:first-child{border-top:none}
-    .facts{grid-template-columns:1fr}
-    .fact{border-right:none;border-bottom:1px solid var(--line)}
-    .fact:last-child{border-bottom:none}
-    .nav-cv span{display:none}
-    .ctas .btn{flex:1 1 auto;justify-content:center}
+  @media (max-width:700px){
+    .wrap{padding-left:18px;padding-right:18px}
+    .cmd p{font-size:.88rem;padding-right:6px}
+    .js .site-nav ul{padding:4px 18px 18px}
+    section{padding:64px 0}
+    .contact{padding-bottom:28px}
+    .strip dl{grid-template-columns:1fr;gap:14px}
+    .demo{padding:20px 16px}
+    .work li,.results li{grid-template-columns:1fr;gap:6px}
+    .shots div,.notes,.bg-grid{grid-template-columns:1fr}
+    .bg-grid{gap:44px}
+    .shots img+img{width:62%}
+    .facts div{grid-template-columns:96px 1fr}
+    .panel{grid-template-columns:1fr;padding:16px}
+    .panel .btn{grid-column:1;grid-row:auto;text-align:center}
+    .sensors{gap:12px}
+    .cmd{margin:32px 0}
   }
 </style>
 </head>
 <body>
-
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-nav">
   <nav class="wrap" aria-label="Main">
-    <a class="logo" href="#top">hassan<span>@</span>huss</a>
+    <a class="logo" href="#top">Hassan Al Hussein</a>
     <ul id="nav-links">
-      <li><a href="#about">About</a></li>
+      <li><a href="#advisory">Advisory</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#security">Security</a></li>
-      <li><a href="#education">Education</a></li>
+      <li><a href="#robot">Robot</a></li>
+      <li><a href="#security">Security labs</a></li>
+      <li><a href="#education">Background</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn btn-ghost nav-cv" href="Hassan_Al_Hussein-CV.pdf" target="_blank" rel="noopener"><i class="ph ph-file-pdf" aria-hidden="true"></i><span>CV</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+    <button class="nav-btn theme-btn" type="button">Dark</button>
+    <button class="nav-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
   </nav>
 </header>
 
 <main id="main">
 
-<!-- HERO -->
-<div class="wrap" id="top">
-  <div class="hero">
-    <div>
+<div class="hero-band" id="top">
+  <div class="wrap hero">
+    <div class="hero-text">
       <h1>Hassan Al Hussein</h1>
-      <p class="role"><span class="nw">Computer Engineering Student</span><span class="sep" aria-hidden="true">|</span> <span class="nw">Cybersecurity</span></p>
-      <p class="hero-copy">Second-year student at Lebanese International University. I'm a <b>Software Engineering Intern at TechTalks</b>, building features for a clinic booking app with React, Java/Spring Boot and MySQL in a team of five. Alongside it I practise <b>web application security</b> on TryHackMe and PortSwigger, and publish a write-up for each lab on GitHub.</p>
+      <p class="role">Computer engineering student focused on web security</p>
+      <p>I reported a High-severity flaw in an open-source SSH tool, now published and fixed. Before that I spent an internship on the defending side, building sign-in, password and access-control features for a clinic booking app.</p>
       <div class="ctas">
-        <a class="btn btn-solid" href="#projects"><i class="ph ph-arrow-down" aria-hidden="true"></i>View projects</a>
-        <a class="btn btn-ghost" href="Hassan_Al_Hussein-CV.pdf" target="_blank" rel="noopener"><i class="ph ph-file-pdf" aria-hidden="true"></i>Download CV</a>
+        <a class="btn btn-main" href="#advisory">See the advisory</a>
+        <a class="btn btn-line" href="Hassan_Al_Hussein-CV.pdf" target="_blank" rel="noopener">Open my CV</a>
       </div>
-      <ul class="profiles" aria-label="Profiles">
-        <li><a href="https://github.com/hassan-huss" target="_blank" rel="noopener"><i class="ph ph-github-logo" aria-hidden="true"></i>GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/hassan-al-hussein-0900683a1" target="_blank" rel="noopener"><i class="ph ph-linkedin-logo" aria-hidden="true"></i>LinkedIn</a></li>
-        <li><a href="https://tryhackme.com/p/HassanH" target="_blank" rel="noopener"><i class="ph ph-flag" aria-hidden="true"></i>TryHackMe</a></li>
-        <li><a href="mailto:hassanelhussein2090@gmail.com"><i class="ph ph-envelope-simple" aria-hidden="true"></i>Email</a></li>
+      <ul class="profiles">
+        <li><a href="https://github.com/hassan-huss" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/hassan-al-hussein-0900683a1" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://tryhackme.com/p/HassanH" target="_blank" rel="noopener">TryHackMe</a></li>
+        <li><a href="mailto:hassanelhussein2090@gmail.com">Email</a></li>
       </ul>
     </div>
 
-    <article class="card note hero-note" aria-label="Three bugs from my notes, in one sentence each">
-      <div class="tabs" role="tablist" aria-label="Pick a vulnerability">
-        <button class="tab" type="button" role="tab" id="tab-idor" aria-controls="panel-idor" aria-selected="true">IDOR</button>
-        <button class="tab" type="button" role="tab" id="tab-ssrf" aria-controls="panel-ssrf" aria-selected="false" tabindex="-1">SSRF</button>
-        <button class="tab" type="button" role="tab" id="tab-xss" aria-controls="panel-xss" aria-selected="false" tabindex="-1">XSS</button>
+    <div class="demo" role="group" aria-labelledby="demo-h">
+      <h2 id="demo-h">Read someone else's booking</h2>
+      <p>You're signed in as <b>Sara</b>, and booking 102 is yours. Change the number.</p>
+      <div class="req">
+        <span>GET /bookings/</span>
+        <span class="stepper">
+          <button type="button" id="id-down" aria-label="Previous booking">&minus;</button>
+          <input id="id-in" type="number" inputmode="numeric" value="102" min="1" max="999" aria-label="Booking number">
+          <button type="button" id="id-up" aria-label="Next booking">+</button>
+        </span>
       </div>
-
-      <div class="panels">
-      <div class="panel" role="tabpanel" id="panel-idor" aria-labelledby="tab-idor" tabindex="0">
-        <div class="note-path"><i class="ph ph-file-md" aria-hidden="true"></i>cybersecurity / TryHackMe / Vulnerabilities / IDOR.md</div>
-        <h3>IDOR, in one sentence</h3>
-        <p>The app checks <em>who you are</em> (login) but not <em>what you're allowed to touch</em> (permission).</p>
-        <table>
-          <tr><td>Bug class</td><td>Broken access control, OWASP Top 10 #1</td></tr>
-          <tr><td>How I test it</td><td>Two accounts: take an ID from A, request it as B</td></tr>
-          <tr><td>The fix</td><td>A server-side ownership check on every request</td></tr>
-        </table>
-        <a class="note-link" href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/IDOR/IDOR.md" target="_blank" rel="noopener">Open the full note <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      <div class="res" id="res" data-state="ok" aria-live="polite">
+        <div class="code">200 OK</div>
+        <pre>patient: Sara
+visit:   Check-up
+time:    Mon 10:30</pre>
+        <p class="verdict">Your own booking. Nothing wrong yet.</p>
       </div>
-
-      <div class="panel" role="tabpanel" id="panel-ssrf" aria-labelledby="tab-ssrf" tabindex="0" hidden>
-        <div class="note-path"><i class="ph ph-file-md" aria-hidden="true"></i>cybersecurity / TryHackMe / Vulnerabilities / SSRF.md</div>
-        <h3>SSRF, in one sentence</h3>
-        <p>Internal systems trust the server, so if you can steer <em>where the server fetches from</em>, you borrow that trust.</p>
-        <table>
-          <tr><td>Where it hides</td><td>URL previews, webhooks, "import from URL", avatar loaders</td></tr>
-          <tr><td>Blind version</td><td>Confirmed by making the server call a listener I control</td></tr>
-          <tr><td>The fix</td><td>Parse the URL, resolve the host, check it against an allow list</td></tr>
-        </table>
-        <a class="note-link" href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/SSRF/SSRF.md" target="_blank" rel="noopener">Open the full note <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-      </div>
-
-      <div class="panel" role="tabpanel" id="panel-xss" aria-labelledby="tab-xss" tabindex="0" hidden>
-        <div class="note-path"><i class="ph ph-file-md" aria-hidden="true"></i>cybersecurity / TryHackMe / Vulnerabilities / XSS.md</div>
-        <h3>XSS, in one sentence</h3>
-        <p>A site should show what you type <em>as text</em>; XSS is when the browser runs it <em>as code</em> inside the trusted page.</p>
-        <table>
-          <tr><td>Four types</td><td>Reflected, stored, DOM-based, blind</td></tr>
-          <tr><td>What decides the attack</td><td>Where the input lands: tag, attribute or script</td></tr>
-          <tr><td>The fix</td><td>Encode output for that exact spot, don't just filter input</td></tr>
-        </table>
-        <a class="note-link" href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/XSS/XSS.md" target="_blank" rel="noopener">Open the full note <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-      </div>
-      </div>
-    </article>
+      <label class="fix"><input type="checkbox" role="switch" id="fix">Turn on the ownership check</label>
+      <p class="rule off" id="rule">if (booking.owner !== session.user) return 403</p>
+      <p class="more">This bug is called IDOR. The demo runs in your browser with made-up data. <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/IDOR/IDOR.md" target="_blank" rel="noopener">Read my IDOR note</a>.</p>
+    </div>
   </div>
-  <aside class="card glance" aria-labelledby="glance-h">
-    <h2 id="glance-h" class="sr">At a glance</h2>
-    <dl class="strip">
-      <div><dt>Open to</dt><dd><span class="status">Internships and entry-level roles</span><small>Cybersecurity or software engineering, part-time or remote, based in Tripoli</small></dd></div>
-      <div><dt>Degree</dt><dd>B.S. Computer Engineering, LIU<small>2025 to 2028 (expected) · GPA 3.8</small></dd></div>
-      <div><dt>Experience</dt><dd>Software Engineering Intern, TechTalks<small>Aug to Oct 2026 · remote team of five</small></dd></div>
-      <div><dt>Security</dt><dd>TryHackMe top 1% worldwide<small>PortSwigger Web Security Academy · <span data-note-count>31</span> public write-ups</small></dd></div>
+  <div class="strip">
+    <dl class="wrap">
+      <div><dt>Looking for</dt><dd>A cybersecurity or software engineering internship, remote or in Lebanon</dd></div>
+      <div><dt>Studying</dt><dd>B.S. Computer Engineering at LIU, GPA&nbsp;3.8</dd></div>
+      <div><dt>Practising</dt><dd>Top 1% on TryHackMe worldwide</dd></div>
     </dl>
-  </aside>
+  </div>
 </div>
 
-<!-- ABOUT -->
-<section id="about" aria-labelledby="about-h">
+<section id="advisory" aria-labelledby="adv-h">
   <div class="wrap">
-    <p class="eyebrow">About</p>
-    <div class="about">
-      <div class="reveal">
-        <h2 id="about-h">About me.</h2>
-        <p class="lead">I'm a second-year Computer Engineering student at LIU. I'm most interested in <b>web application security</b> and in the <b>software engineering</b> that makes applications secure in the first place.</p>
-        <p class="lead">I'm looking for a <b>cybersecurity or software engineering internship</b>, or an entry-level, part-time or remote technical role. Longer term, my goal is to earn my first paid bug bounty before I graduate.</p>
-      </div>
-      <dl class="card about-facts dl reveal">
-        <div><dt>Focus</dt><dd>Web application security, backend and full-stack development</dd></div>
-        <div><dt>Languages</dt><dd>Arabic (native), English (fluent), French (basic)</dd></div>
-        <div><dt>Based in</dt><dd>Tripoli, Lebanon · open to remote work</dd></div>
-      </dl>
+    <h2 id="adv-h">My first published advisory</h2>
+    <p class="intro">ssh-mcp-pro lets AI assistants run commands on servers over SSH. An administrator can limit them to approved commands. I reported a way around that limit.</p>
+
+    <div class="cmd" id="cmd">
+      <code>git </code><code>status; whoami</code>
+      <p>Checked</p><p>Never checked, and it still ran</p>
     </div>
 
-    <h3 class="block-h reveal" id="skills">Technical skills</h3>
-    <p class="block-note reveal">Each group lists where I've used it, so you can check the evidence further down the page.</p>
-    <div class="skills reveal">
-      <div class="skill-row">
-        <div><h3>Languages</h3><p>QCare, robot firmware, labs</p></div>
-        <ul class="chips"><li>Java</li><li>JavaScript</li><li>SQL</li><li>C++ (Arduino)</li><li>Python</li></ul>
+    <div class="two">
+      <div>
+        <p>With a rule like <code>^git</code>, the tool only confirmed that a command <em>started</em> with "git". It then passed the whole line to a shell, where a semicolon starts a second command. A client limited to git could run anything the SSH user could.</p>
+        <p>It affects setups that rely on the command allowlist. Version 1.7.3 fixes it.</p>
+        <p class="soft">I used AI assistance in this research.</p>
+        <a class="btn btn-main" href="https://github.com/oaslananka/ssh-mcp-pro/security/advisories/GHSA-qr5m-3x24-h69p" target="_blank" rel="noopener">Read the advisory on GitHub</a>
       </div>
-      <div class="skill-row">
-        <div><h3>Backend and databases</h3><p>QCare internship</p></div>
-        <ul class="chips"><li>Spring Boot</li><li>Java (OOP)</li><li>REST API endpoints</li><li>MySQL</li><li>Authentication and password management</li></ul>
-      </div>
-      <div class="skill-row">
-        <div><h3>Frontend</h3><p>QCare doctor dashboard, this site</p></div>
-        <ul class="chips"><li>React</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Responsive layouts</li></ul>
-      </div>
-      <div class="skill-row">
-        <div><h3>Web application security</h3><p>PortSwigger and TryHackMe labs, public notes</p></div>
-        <ul class="chips"><li>OWASP Top 10</li><li>SQL injection</li><li>Cross-site scripting (XSS)</li><li>SSRF</li><li>IDOR / broken access control</li><li>Authentication vs authorization</li><li>Web server fingerprinting</li></ul>
-      </div>
-      <div class="skill-row">
-        <div><h3>Security tools</h3><p>Lab work</p></div>
-        <ul class="chips"><li>Burp Suite (Intruder, Collaborator)</li><li>Nmap</li><li>Gobuster</li><li>Metasploit</li><li>John the Ripper</li><li>hashcat</li></ul>
-      </div>
-      <div class="skill-row">
-        <div><h3>Systems and networking</h3><p>TryHackMe paths</p></div>
-        <ul class="chips"><li>Linux</li><li>Windows command line</li><li>PowerShell</li><li>Networking fundamentals</li></ul>
-      </div>
-      <div class="skill-row">
-        <div><h3>Hardware and embedded</h3><p>Firefighting robot</p></div>
-        <ul class="chips"><li>Arduino UNO</li><li>L298N H-bridge</li><li>PWM motor control</li><li>Analog sensors</li><li>Tinkercad simulation</li></ul>
-      </div>
-      <div class="skill-row">
-        <div><h3>Workflow</h3><p>QCare internship</p></div>
-        <ul class="chips"><li>Git</li><li>GitHub pull requests</li><li>Jira</li><li>Notion</li><li>Agile sprints</li></ul>
-      </div>
+      <dl class="facts">
+        <div><dt>Advisory</dt><dd>GHSA-qr5m-3x24-h69p</dd></div>
+        <div><dt>Severity</dt><dd>High, CVSS 7.8</dd></div>
+        <div><dt>Type</dt><dd>OS command injection (CWE-78)</dd></div>
+        <div><dt>Affected</dt><dd>1.7.2 and earlier</dd></div>
+        <div><dt>Published</dt><dd>15 November 2026</dd></div>
+        <div><dt>My role</dt><dd>Credited reporter</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
 <section id="experience" aria-labelledby="exp-h">
   <div class="wrap">
-    <p class="eyebrow">Experience</p>
-    <h2 id="exp-h" class="sr">Experience</h2>
-    <div class="exp-head reveal">
-      <h3>Software Engineering Intern, Java/Spring Boot track</h3>
-      <span class="when">Aug 2026 to Oct 2026</span>
-    </div>
-    <p class="exp-org reveal"><b>TechTalks</b> · Remote · team-based</p>
+    <h2 id="exp-h">Software Engineering Intern at TechTalks</h2>
+    <p class="when">August to October 2026, remote, Java/Spring Boot track</p>
+    <p class="intro">Five interns built QCare, a web app where patients book clinic visits and follow a live queue. I worked across React, Spring Boot and MySQL.</p>
 
-    <div class="exp-grid">
-      <dl class="dl exp-side reveal">
-        <div><dt>Project</dt><dd>QCare, a clinic booking and live-queue web app</dd></div>
-        <div><dt>Stack</dt><dd>React, Java, Spring Boot, MySQL</dd></div>
-        <div><dt>Team</dt><dd>Five interns, working remotely</dd></div>
-        <div><dt>Workflow</dt><dd>Jira sprints, GitHub pull requests with code review, Notion docs</dd></div>
-      </dl>
-      <div class="reveal">
-        <ul class="did">
-          <li><i class="ph ph-stethoscope" aria-hidden="true"></i><b>Built the doctor dashboard</b> in React: the whole page, desktop and phone.</li>
-          <li><i class="ph ph-calendar-dots" aria-hidden="true"></i><b>Implemented appointment rescheduling</b> end to end, from the Spring Boot endpoint to the React screens.</li>
-          <li><i class="ph ph-lock-key" aria-hidden="true"></i><b>Implemented account security:</b> change-password and a forced password change for staff.</li>
-          <li><i class="ph ph-git-pull-request" aria-hidden="true"></i><b>Collaborated through GitHub pull requests</b> and code review, with Jira sprints and Notion docs.</li>
-          <li><i class="ph ph-magnifying-glass" aria-hidden="true"></i><b>Contributed product research:</b> customer interviews, market research and competitor analysis.</li>
-        </ul>
-        <p style="margin-top:18px"><a class="text-link" href="#projects">How I built these features <i class="ph ph-arrow-down" aria-hidden="true"></i></a></p>
-      </div>
-    </div>
-  </div>
-</section>
+    <ul class="work" id="projects">
+      <li><h3>Sign-in</h3><p>Phone-and-password sign-in with BCrypt hashes and JWT sessions. Registration ignores any role the client sends, so asking to be a receptionist still creates a patient.</p></li>
+      <li><h3>Password changes</h3><p>Change-password for users, and a forced change at first login for staff. Tests cover wrong, weak and reused passwords, and check that the old one stops working.</p></li>
+      <li><h3>Access tests</h3><p>Tests for every admin endpoint, by role, expecting 401 or 403. They caught real bugs, which I fixed: a sign-in response that revealed whether a removed account had existed, and a way to lock out the last admin.</p></li>
+      <li><h3>Doctor dashboard</h3><p>The whole page in React: the patient in the chair, the waiting queue with estimated times, today's appointments and patient history. It collapses to one column on phones.</p></li>
+      <li><h3>Rescheduling</h3><p>Moving an appointment to a new time, from the Spring Boot endpoint to the React screens.</p></li>
+      <li><h3>Working in a team</h3><p>Every change went through a pull request and code review on GitHub. We planned sprints in Jira and kept docs in Notion. I also contributed customer interviews and competitor research.</p></li>
+    </ul>
 
-<!-- PROJECTS -->
-<section id="projects" aria-labelledby="projects-h">
-  <div class="wrap">
-    <p class="eyebrow">Projects</p>
-    <h2 id="projects-h" class="reveal">What I've built.</h2>
-    <p class="lead reveal">The web app I work on in my internship, and a robot I designed and built at university.</p>
-
-    <article class="project" aria-labelledby="qcare-h">
-      <div class="card overview reveal">
-        <div>
-          <p class="kind">Internship project · TechTalks · 2026</p>
-          <h3 id="qcare-h" class="proj-title">QCare</h3>
-          <p class="one">A web app for clinics. Patients book appointments and follow a live queue, while doctors run their day from a dashboard. Built by a remote team of five interns; I work across the stack.</p>
-          <ul class="chips" aria-label="Tech stack"><li>React</li><li>Java</li><li>Spring Boot</li><li>MySQL</li></ul>
-        </div>
-        <dl class="dl">
-          <div><dt>My part</dt><dd>Doctor dashboard, appointment rescheduling, account security</dd></div>
-          <div><dt>Team</dt><dd>Five interns, working remotely</dd></div>
-          <div><dt>Workflow</dt><dd>Jira sprints, GitHub pull requests, Notion</dd></div>
-        </dl>
-      </div>
-
-      <h4 class="block-h reveal">How I built my part</h4>
-      <div class="feats reveal">
-        <div class="feat">
-          <div><h5>Doctor dashboard</h5><p class="layer">Frontend · React</p></div>
-          <div>
-            <p><b>What it does:</b> one page for the doctor's day: the patient in the chair, the live waiting queue with estimated times, today's appointments, and each patient's history.</p>
-            <p><b>What I did:</b> built the whole page. The layout collapses into a single column on phones, so the same page works on any screen.</p>
-          </div>
-        </div>
-        <div class="feat">
-          <div><h5>Appointment rescheduling</h5><p class="layer">Full stack · Spring Boot and React</p></div>
-          <div>
-            <p><b>What it does:</b> moves an existing appointment to a new time.</p>
-            <p><b>What I did:</b> wrote the backend endpoint in Spring Boot and the React screens that call it.</p>
-          </div>
-        </div>
-        <div class="feat">
-          <div><h5>Account security</h5><p class="layer">Authentication</p></div>
-          <div>
-            <p><b>What it does:</b> lets users change their password, and forces a password change on staff accounts.</p>
-            <p><b>Why it matters to me:</b> weak and reused credentials lead to the account takeovers I study in labs. Here I built the defending side.</p>
-          </div>
-        </div>
-        <div class="feat">
-          <div><h5>Team workflow</h5><p class="layer">Process</p></div>
-          <div>
-            <p>Every change goes through a GitHub pull request and code review. Sprints are planned in Jira and documented in Notion. I also contributed customer interviews, market research and competitor analysis to the product-validation report.</p>
-          </div>
-        </div>
-      </div>
-
-    <figure class="shots reveal">
-      <div class="shots-row">
+    <figure class="shots">
+      <div>
         <img src="qcare-dashboard-desktop.jpg" width="1182" height="674" alt="QCare doctor dashboard on desktop: the patient in the chair with ticket K-7, a View history button, and the waiting queue with estimated times" loading="lazy">
         <img src="qcare-dashboard-phone.png" width="475" height="843" alt="The same doctor dashboard on a phone, with the cards stacked in one column" loading="lazy">
       </div>
-      <figcaption>The doctor dashboard I built, on desktop and on a phone. All names and patients are demo data. Screenshots shared with TechTalks' permission.</figcaption>
+      <figcaption>The doctor dashboard on desktop and phone. All names are demo data. Shared with TechTalks' permission.</figcaption>
     </figure>
-    </article>
+  </div>
+</section>
 
-    <article class="project" id="robot" aria-labelledby="robot-h">
-      <div class="card overview reveal">
-        <div>
-          <p class="kind">University project · LIU · Introduction to Engineering</p>
-          <h3 id="robot-h" class="proj-title">Autonomous firefighting robot</h3>
-          <p class="one">A four-wheel-drive Arduino car that locates a flame with analog sensors and puts it out with a water sprayer, with no human input.</p>
-          <ul class="chips" aria-label="Tech stack"><li>Arduino UNO</li><li>C++</li><li>L298N</li><li>Tinkercad</li></ul>
+<section id="robot" aria-labelledby="robot-h">
+  <div class="wrap">
+    <h2 id="robot-h">A robot that finds fire and puts it out</h2>
+    <p class="intro">My final project for Introduction to Engineering at LIU: a four-wheel Arduino car with three flame sensors and a water pump. Drag the flame and watch the readings change.</p>
+
+    <div class="sim">
+      <svg class="arena" id="arena" viewBox="0 0 900 400" role="group" aria-label="Robot simulation seen from above">
+        <defs><pattern id="tile" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="var(--grid)" stroke-width="2"/></pattern></defs>
+        <rect width="900" height="400" fill="url(#tile)"/>
+        <g id="water" fill="#2a9fd0"></g>
+        <g id="bot">
+          <g fill="#1b1f21"><rect x="-44" y="-42" width="34" height="16" rx="4"/><rect x="14" y="-42" width="34" height="16" rx="4"/><rect x="-44" y="26" width="34" height="16" rx="4"/><rect x="14" y="26" width="34" height="16" rx="4"/></g>
+          <g fill="#ffd21f"><rect x="-34" y="-28" width="14" height="6"/><rect x="24" y="-28" width="14" height="6"/><rect x="-34" y="22" width="14" height="6"/><rect x="24" y="22" width="14" height="6"/></g>
+          <path d="M-54-24H44L62-12V12L44 24H-54Z" fill="#d9b483" stroke="#8a6a3f" stroke-width="2"/>
+          <rect x="-24" y="-17" width="34" height="24" rx="2" fill="#0b6f92"/><rect x="14" y="-13" width="20" height="20" rx="2" fill="#d5312a"/>
+          <rect x="-24" y="10" width="34" height="9" rx="4" fill="#2f8fd8"/><circle cx="-41" cy="0" r="10" fill="#bfe3f1" stroke="#6ba9c0" stroke-width="2"/>
+          <path d="M-34 0C-10-26 30-4 66 0" fill="none" stroke="#e9f7fc" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#10242c"><circle cx="54" cy="-15" r="5"/><circle cx="61" cy="0" r="5"/><circle cx="54" cy="15" r="5"/></g>
+        </g>
+        <g id="flame" class="flame" tabindex="0" role="button" aria-label="Flame. Move it with the arrow keys.">
+          <circle r="56" fill="transparent"/><circle class="ring" r="38" fill="none" stroke="transparent" stroke-width="4"/>
+          <g id="fire"><path d="M0-34C6-18 24-10 22 10C21 25 11 32 0 32S-21 25-22 10C-23-2-14-6-12-18C-6-14-2-22 0-34Z" fill="#e8481c"/><path d="M1-10C4 0 13 4 12 15C11 24 6 28 0 28S-12 24-12 15C-12 6-2 2 1-10Z" fill="#ffd21f"/></g>
+        </g>
+      </svg>
+      <div class="panel">
+        <div class="sensors">
+          <div><span>Left <output id="s0">0</output></span><div class="bar"><i id="b0"></i></div></div>
+          <div><span>Centre <output id="s1">0</output></span><div class="bar"><i id="b1"></i></div></div>
+          <div><span>Right <output id="s2">0</output></span><div class="bar"><i id="b2"></i></div></div>
         </div>
-        <dl class="dl">
-          <div><dt>My part</dt><dd>Circuit design and simulation, hardware build, firmware</dd></div>
-          <div><dt>Type</dt><dd>Final project, Introduction to Engineering</dd></div>
-          <div><dt>Process</dt><dd>Simulated in Tinkercad first, then built and programmed</dd></div>
-        </dl>
+        <p class="state" id="state" aria-live="polite">Waiting. Move the flame to start.</p>
+        <button class="btn" type="button" id="relight">Light a new fire</button>
       </div>
+      <p class="soft" style="font-size:.92rem;margin-top:10px">A simplified simulation of the idea, written for this page. It isn't the robot's own firmware.</p>
+    </div>
 
     <div class="robot">
-      <figure class="reveal">
+      <figure>
         <div class="photo">
           <img src="robot_car.jpeg" width="1121" height="1280" alt="The finished four-wheel-drive firefighting robot on a table, with the Arduino, motor driver, battery and wiring visible on the chassis" loading="lazy">
           <span class="marker" style="left:33%;top:35%" aria-hidden="true">1</span>
@@ -670,232 +442,141 @@
           <span class="marker" style="left:46%;top:14%" aria-hidden="true">4</span>
           <span class="marker" style="left:34%;top:62%" aria-hidden="true">5</span>
         </div>
-        <figcaption>The finished build. Each number is explained in the list.</figcaption>
+        <figcaption>The real one, finished. I designed the circuit, built the hardware and wrote the C++ firmware.</figcaption>
       </figure>
-      <ol class="legend reveal">
-        <li><span class="num" aria-hidden="true">1</span><div><b>Arduino UNO.</b> Runs the firmware: reads the sensors, decides, and drives the motors and sprayer.</div></li>
-        <li><span class="num" aria-hidden="true">2</span><div><b>L298N motor driver.</b> Dual H-bridge that takes the Arduino's signals and powers the four DC motors.</div></li>
-        <li><span class="num" aria-hidden="true">3</span><div><b>18650 battery.</b> Onboard power, so the car runs untethered.</div></li>
-        <li><span class="num" aria-hidden="true">4</span><div><b>Flame sensor wiring.</b> Carries the analog flame readings back to the Arduino.</div></li>
-        <li><span class="num" aria-hidden="true">5</span><div><b>4WD chassis.</b> Four DC motors, one for each wheel.</div></li>
-      </ol>
-    </div>
-
-    <figure class="schematic reveal">
-      <img src="schematic.jpeg" width="1600" height="872" alt="Tinkercad circuit diagram: 18650 battery packs, analog flame sensors on a breadboard, an Arduino UNO, an L298N motor driver and four DC motors" loading="lazy">
-      <figcaption>The circuit in Tinkercad, drawn and simulated before any real wiring: battery packs on the left, flame sensors on the breadboard, the Arduino UNO in the middle, and the L298N driving four DC motors on the right.</figcaption>
-    </figure>
-
-    <div class="case-cols">
-      <div class="reveal">
-        <h4>What I built</h4>
-        <ul class="plain">
-          <li><b>Motor control</b> for a 4WD chassis through the L298N, with PWM speed control</li>
-          <li><b>Flame detection</b> that uses the analog readings to work out which way the fire is</li>
-          <li><b>Automatic sprayer</b> that switches on when a flame is detected</li>
-          <li><b>Arduino firmware</b> (C++) for sensing, decisions, and motor and sprayer output</li>
-        </ul>
-      </div>
-      <div class="reveal">
-        <h4>Engineering decisions</h4>
-        <ul class="plain">
-          <li><b>Simulate first.</b> The full circuit ran in Tinkercad before wiring, catching design mistakes before they reached hardware</li>
-          <li><b>Analog flame sensors</b>, so the readings show which way the fire is, not only whether there is one</li>
-          <li><b>Onboard battery power</b> so the robot runs with no tether</li>
-        </ul>
-      </div>
-      <div class="reveal">
-        <h4>Challenges and lessons</h4>
-        <ul class="plain">
-          <li>Real sensors are noisier than any simulation lets on</li>
-          <li>Debugging where the code and the electronics meet</li>
-          <li>Turning raw sensor input into real-time decisions with no one at the controls</li>
-        </ul>
+      <div>
+        <ol class="legend">
+          <li><span class="num" aria-hidden="true">1</span><div><b>Arduino UNO</b> reads the sensors and drives the motors and pump.</div></li>
+          <li><span class="num" aria-hidden="true">2</span><div><b>L298N motor driver</b> powers the four motors, with PWM speed control.</div></li>
+          <li><span class="num" aria-hidden="true">3</span><div><b>18650 battery</b> lets it run without a cable.</div></li>
+          <li><span class="num" aria-hidden="true">4</span><div><b>Flame sensor wiring</b> carries the analog readings back to the Arduino.</div></li>
+          <li><span class="num" aria-hidden="true">5</span><div><b>Chassis</b> with one motor for each wheel.</div></li>
+        </ol>
+        <div class="lessons">
+          <h3>What I learned</h3>
+          <p>Analog sensors show which way the fire is, not only that there is one. They are also much noisier than any simulation. Running the full circuit in software first caught design mistakes before they reached the hardware.</p>
+        </div>
+        <details>
+          <summary>Show the circuit diagram</summary>
+          <img src="schematic.jpeg" width="1600" height="872" alt="Circuit diagram: 18650 battery packs, three analog flame sensors on a breadboard, a relay and pump, an Arduino UNO, an L298N motor driver and four DC motors" loading="lazy">
+        </details>
       </div>
     </div>
-    </article>
   </div>
 </section>
 
-<!-- SECURITY -->
 <section id="security" aria-labelledby="sec-h">
   <div class="wrap">
-    <p class="eyebrow">Cybersecurity practice</p>
-    <h2 id="sec-h" class="reveal">Web security labs, written up.</h2>
-    <p class="lead reveal">Hands-on practice in TryHackMe and PortSwigger Web Security Academy labs. This is training, not professional testing, so I document each lab publicly to show exactly what I understand.</p>
+    <h2 id="sec-h">Security labs, written up</h2>
+    <p class="intro">I practise on TryHackMe and PortSwigger Web Security Academy, and publish my notes. There are <span data-note-count>31</span> on GitHub so far. This is training, not professional testing.</p>
 
-    <div class="facts reveal">
-      <a class="fact" href="https://tryhackme.com/p/HassanH" target="_blank" rel="noopener"><strong>Top 1%</strong><span>of TryHackMe users worldwide <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a>
-      <a class="fact" href="https://github.com/hassan-huss/cybersecurity" target="_blank" rel="noopener"><strong><span data-note-count>31</span> notes</strong><span>written since 8 Sep 2026, public on GitHub <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></a>
-      <div class="fact"><strong>2 paths</strong><span>PortSwigger: Server-side vulnerabilities and SQL injection</span></div>
-      <div class="fact"><strong>In progress</strong><span>TryHackMe Jr Penetration Tester; PortSwigger access control and XSS</span></div>
-    </div>
+    <p class="idea">SQL injection, XSS and SSRF are the same mistake in three places: untrusted input in a trusted context. IDOR is different. It's a permission check the app never wrote.</p>
 
-    <div class="sec-intro">
-
-      <div class="card method reveal">
-        <h3>How I work in labs</h3>
-        <p>Recon first: fingerprint the target and map what's there before touching anything. Then I write the lab up, because explaining it shows me what I still don't understand.</p>
-        <figure>
-          <blockquote>SQLi, XSS and SSRF are the same mistake in three places: untrusted input in a trusted context. IDOR is different: it's a permission check the app never wrote.</blockquote>
-          <figcaption>The idea that connects my notes. SQLi puts input into a database query, XSS into a page other people load, SSRF into a request the server makes.</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="groups">
-      <article class="card group reveal">
-        <div class="src">PortSwigger · SQL injection and XSS</div>
+    <div class="notes">
+      <article>
         <h3>Injection</h3>
-        <ul class="lessons">
-          <li>
-            <p>When the page shows nothing, the database can still answer yes-or-no questions. I used Burp Intruder to rebuild a password from a "Welcome back" message, and confirmed another injection through a DNS lookup to Burp Collaborator.</p>
-            <a href="https://github.com/hassan-huss/cybersecurity/blob/main/Web-Security-Academy/SQL-Injection/Exploiting-blind-SQLi-conditional-responses.md" target="_blank" rel="noopener">Blind SQLi lab <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-            <a href="https://github.com/hassan-huss/cybersecurity/blob/main/Web-Security-Academy/SQL-Injection/Exploiting-blind-SQLi-out-of-band-OAST.md" target="_blank" rel="noopener">Out-of-band lab <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-          </li>
-          <li>
-            <p>The real fix is a parameterized query: the query and the data travel separately, so data can never turn into code. Stored safely is not the same as safe, which is what second-order injection shows.</p>
-            <a href="https://github.com/hassan-huss/cybersecurity/blob/main/Web-Security-Academy/SQL-Injection/Preventing-SQL-injection.md" target="_blank" rel="noopener">Preventing SQL injection <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-            <a href="https://github.com/hassan-huss/cybersecurity/blob/main/Web-Security-Academy/SQL-Injection/Second-order-SQL-injection.md" target="_blank" rel="noopener">Second-order SQLi <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-          </li>
-        </ul>
+        <p>When a page shows nothing, the database can still answer yes-or-no questions. I rebuilt a password from a "Welcome back" message with Burp Intruder, and confirmed another injection through a DNS lookup.</p>
+        <a href="https://github.com/hassan-huss/cybersecurity/blob/main/Web-Security-Academy/SQL-Injection/Exploiting-blind-SQLi-conditional-responses.md" target="_blank" rel="noopener">Blind SQL injection</a> <a href="https://github.com/hassan-huss/cybersecurity/blob/main/Web-Security-Academy/SQL-Injection/Exploiting-blind-SQLi-out-of-band-OAST.md" target="_blank" rel="noopener">Out-of-band lab</a>
       </article>
-
-      <article class="card group reveal">
-        <div class="src">TryHackMe · IDOR</div>
+      <article>
         <h3>Access control</h3>
-        <ul class="lessons">
-          <li>
-            <p>IDOR is an authorization bug, not a login bug. Encoding or hashing an ID only makes it harder to guess, so I test with two accounts and check every request in the Network tab, including background API calls.</p>
-            <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/IDOR/IDOR.md#where-idor-vectors-hide" target="_blank" rel="noopener">Where IDOR hides <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-          </li>
-          <li>
-            <p>The same missing check on a write, like changing an email, is an account takeover, not just a leak. The fix is one ownership check on the server for every request.</p>
-            <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/IDOR/IDOR.md#mitigation" target="_blank" rel="noopener">Mitigation <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-          </li>
-        </ul>
+        <p>I test with two accounts: take an ID from one, request it as the other. When the missing check is on a write, such as changing an email, it becomes an account takeover.</p>
+        <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/IDOR/IDOR.md#where-idor-vectors-hide" target="_blank" rel="noopener">Where IDOR hides</a>
       </article>
-
-      <article class="card group reveal">
-        <div class="src">TryHackMe · SSRF</div>
+      <article>
         <h3>Server-side requests</h3>
-        <ul class="lessons">
-          <li>
-            <p>Features that fetch a URL for you run from inside the network. The biggest target is the cloud metadata service, which hands temporary credentials to anything asking from inside the server.</p>
-            <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/SSRF/SSRF.md#impact" target="_blank" rel="noopener">Impact <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-          </li>
-          <li>
-            <p>In the lab, a filter checked the path before the server tidied it up, so a harmless-looking path became a blocked one. Check the final destination, not the raw text.</p>
-            <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/SSRF/SSRF.md#practical-acme-it-support-avatar-ssrf" target="_blank" rel="noopener">The avatar lab <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-          </li>
-        </ul>
+        <p>A lab filter checked the path before the server tidied it up, so a harmless-looking path became a blocked one. Check the final destination, not the raw text.</p>
+        <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/SSRF/SSRF.md#practical-acme-it-support-avatar-ssrf" target="_blank" rel="noopener">The avatar lab</a>
       </article>
-
-      <article class="card group reveal">
-        <div class="src">TryHackMe · Nmap and web servers</div>
-        <h3>Recon and fingerprinting</h3>
-        <ul class="lessons">
-          <li>
-            <p>My Nmap order: find live hosts, scan their ports, then identify the service and version on each open port. Each step decides the next scan.</p>
-            <a href="https://github.com/hassan-huss/cybersecurity/tree/main/TryHackMe/Jr-Penetration-Tester/nmap" target="_blank" rel="noopener">Four Nmap rooms <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-          </li>
-          <li>
-            <p>Most findings are defaults nobody reviewed. Across four lab servers (Apache, Nginx, Node and Python) that meant versions in headers, directory listings and leftover files. None sent security headers.</p>
-            <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Jr-Penetration-Tester/Web-Application-Security-Fundamentals/Web-Server-Attacks-I.md#cross-cutting-patterns" target="_blank" rel="noopener">Patterns on every server <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-          </li>
-        </ul>
+      <article>
+        <h3>Recon</h3>
+        <p>Across four lab servers, most findings were defaults nobody had reviewed: versions in headers, directory listings and leftover files. None sent security headers.</p>
+        <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Jr-Penetration-Tester/Web-Application-Security-Fundamentals/Web-Server-Attacks-I.md#cross-cutting-patterns" target="_blank" rel="noopener">Patterns on every server</a>
       </article>
     </div>
 
-    <div class="sec-foot reveal">
-      <a class="btn btn-solid" href="https://github.com/hassan-huss/cybersecurity" target="_blank" rel="noopener"><i class="ph ph-notebook" aria-hidden="true"></i>All write-ups on GitHub</a>
-      <a class="btn btn-ghost" href="https://tryhackme.com/p/HassanH" target="_blank" rel="noopener"><i class="ph ph-flag" aria-hidden="true"></i>TryHackMe profile</a>
+    <h3 style="margin-top:40px">Competitions and rankings</h3>
+    <ul class="results">
+      <li><strong>181 of 1,263</strong><span>Hack the Web CTF 2026, run by Peshawar Pentesters. My first live CTF.</span></li>
+      <li><strong>26 points</strong><span>Hacker101 CTF by HackerOne, enough to qualify for private program invitations.</span></li>
+      <li><strong>Top 1%</strong><span>of TryHackMe users worldwide. This ranking moves over time.</span></li>
+    </ul>
+    <div class="row">
+      <a class="btn" href="https://github.com/hassan-huss/cybersecurity" target="_blank" rel="noopener">Read my notes</a>
+      <a class="btn" href="https://tryhackme.com/p/HassanH" target="_blank" rel="noopener">View my TryHackMe profile</a>
     </div>
   </div>
 </section>
 
-<!-- EDUCATION + CREDENTIALS -->
 <section id="education" aria-labelledby="edu-h">
   <div class="wrap">
-    <p class="eyebrow">Education and credentials</p>
-    <h2 id="edu-h" class="reveal">Education, certificates and progress.</h2>
-    <p class="lead reveal">Kept separate on purpose: my degree, the certificates I hold, and the learning paths and rankings that show ongoing practice.</p>
-
-    <div class="creds">
-      <div class="card reveal">
-        <h3 class="cred-h"><i class="ph ph-graduation-cap" aria-hidden="true"></i>Education</h3>
-        <dl class="dl" style="margin-top:8px">
+    <h2 id="edu-h">Background</h2>
+    <p class="intro" id="about">I'm in my second year at Lebanese International University in Tripoli. My next goal is a first paid bug bounty before I graduate.</p>
+    <div class="bg-grid">
+      <div>
+        <h3>Education</h3>
+        <dl class="facts">
           <div><dt>Degree</dt><dd>B.S. in Computer Engineering</dd></div>
-          <div><dt>School</dt><dd>Lebanese International University (LIU), Tripoli</dd></div>
-          <div><dt>Dates</dt><dd>2025 to 2028 (expected) · second year</dd></div>
+          <div><dt>School</dt><dd>Lebanese International University, Tripoli</dd></div>
+          <div><dt>Dates</dt><dd>2025 to January 2029 (expected)</dd></div>
           <div><dt>GPA</dt><dd>3.8</dd></div>
+          <div><dt>Languages</dt><dd>Arabic (native), English (fluent), French (basic)</dd></div>
         </dl>
       </div>
-
-      <div class="card reveal">
-        <h3 class="cred-h"><i class="ph ph-trophy" aria-hidden="true"></i>Rankings</h3>
-        <p class="cred-note">Platform rankings; they move over time.</p>
-        <ul class="path-list">
-          <li><span><b>TryHackMe:</b> top 1% of users worldwide</span></li>
-        </ul>
-        <p style="margin-top:14px"><a class="text-link" href="https://tryhackme.com/p/HassanH" target="_blank" rel="noopener">View profile <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></p>
+      <div id="skills">
+        <h3>Tools I've used</h3>
+        <dl class="facts">
+          <div><dt>Security</dt><dd>Burp Suite, Nmap, Gobuster, Metasploit, John the Ripper, hashcat</dd></div>
+          <div><dt>Code</dt><dd>Java, Spring Boot, JavaScript, React, SQL, MySQL, Python</dd></div>
+          <div><dt>Hardware</dt><dd>Arduino, C++, motor drivers, analog sensors</dd></div>
+          <div><dt>Workflow</dt><dd>Linux, PowerShell, Git, GitHub, Jira, Notion</dd></div>
+        </dl>
       </div>
-
-      <div class="card wide reveal">
-        <h3 class="cred-h"><i class="ph ph-certificate" aria-hidden="true"></i>Certificates</h3>
-        <p class="cred-note">Certificates of completion from training platforms, not industry certifications.</p>
-        <table class="certs">
-          <thead><tr><th scope="col">Certificate</th><th scope="col">Issuer and date</th><th scope="col">Credential ID</th></tr></thead>
-          <tbody>
-            <tr><td>Cybersecurity 101 learning path</td><td>TryHackMe, Sep 2026</td><td><code>THM-YM587Y7TG2</code></td></tr>
-            <tr><td>Hacker Holidays 2026 CTF, all 14 days</td><td>TryHackMe, Aug 2026</td><td><code>THM-YCIRVYUMVW</code></td></tr>
-            <tr><td>The Cybersecurity Threat Landscape</td><td>LinkedIn Learning</td><td></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="card wide reveal">
-        <h3 class="cred-h"><i class="ph ph-path" aria-hidden="true"></i>Learning paths</h3>
-        <p class="cred-note">Structured training tracks, completed or in progress.</p>
-        <ul class="path-list">
-          <li><span><b>TryHackMe:</b> Pre Security</span><span class="badge done">Completed</span></li>
-          <li><span><b>TryHackMe:</b> Cybersecurity 101</span><span class="badge done">Completed</span></li>
-          <li><span><b>PortSwigger Web Security Academy:</b> Server-side vulnerabilities</span><span class="badge done">Completed</span></li>
-          <li><span><b>PortSwigger Web Security Academy:</b> SQL injection</span><span class="badge done">Completed</span></li>
-          <li><span><b>TryHackMe:</b> Jr Penetration Tester</span><span class="badge now">In progress</span></li>
-          <li><span><b>PortSwigger Web Security Academy:</b> Access control (IDOR) and XSS</span><span class="badge now">In progress</span></li>
+      <div>
+        <h3>Learning paths</h3>
+        <ul class="list">
+          <li><span>TryHackMe: Web Application Pentesting</span><span class="done">Completed</span></li>
+          <li><span>TryHackMe: Jr Penetration Tester</span><span class="done">Completed</span></li>
+          <li><span>TryHackMe: Cybersecurity 101</span><span class="done">Completed</span></li>
+          <li><span>TryHackMe: Pre Security</span><span class="done">Completed</span></li>
+          <li><span>PortSwigger: SQL injection</span><span class="done">Completed</span></li>
+          <li><span>PortSwigger: Server-side vulnerabilities</span><span class="done">Completed</span></li>
+          <li><span>PortSwigger: Access control and XSS</span><span>In progress</span></li>
         </ul>
+      </div>
+      <div>
+        <h3>Certificates</h3>
+        <ul class="list">
+          <li><span>Cybersecurity 101<code>THM-YM587Y7TG2</code></span><span>TryHackMe, Sep 2026</span></li>
+          <li><span>Hacker Holidays 2026, all 14 days<code>THM-YCIRVYUMVW</code></span><span>TryHackMe, Aug 2026</span></li>
+          <li><span>The Cybersecurity Threat Landscape</span><span>LinkedIn Learning</span></li>
+        </ul>
+        <p class="soft" style="font-size:.92rem;margin-top:10px">These are certificates of completion, not industry certifications.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact" class="contact" aria-labelledby="contact-h">
   <div class="wrap">
-    <p class="eyebrow">Contact</p>
-    <h2 id="contact-h" class="reveal">Open to cybersecurity and software engineering internships.</h2>
-    <p class="lead reveal" style="margin-bottom:0">Email is the fastest way to reach me. My CV, code and lab progress are linked below.</p>
-    <div class="links reveal">
-      <a class="btn btn-solid" href="mailto:hassanelhussein2090@gmail.com"><i class="ph ph-envelope-simple" aria-hidden="true"></i>Email me</a>
-      <a class="btn btn-ghost" href="Hassan_Al_Hussein-CV.pdf" target="_blank" rel="noopener"><i class="ph ph-file-pdf" aria-hidden="true"></i>CV</a>
-      <a class="btn btn-ghost" href="https://github.com/hassan-huss" target="_blank" rel="noopener"><i class="ph ph-github-logo" aria-hidden="true"></i>GitHub</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/hassan-al-hussein-0900683a1" target="_blank" rel="noopener"><i class="ph ph-linkedin-logo" aria-hidden="true"></i>LinkedIn</a>
-      <a class="btn btn-ghost" href="https://tryhackme.com/p/HassanH" target="_blank" rel="noopener"><i class="ph ph-flag" aria-hidden="true"></i>TryHackMe</a>
+    <h2 id="contact-h">Have an internship in mind?</h2>
+    <p class="intro">I'm looking for cybersecurity or software engineering internships, remote or in Lebanon. Email reaches me fastest.</p>
+    <div class="row">
+      <a class="btn btn-main" href="mailto:hassanelhussein2090@gmail.com">Email me</a>
+      <a href="Hassan_Al_Hussein-CV.pdf" target="_blank" rel="noopener">CV</a>
+      <a href="https://github.com/hassan-huss" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/hassan-al-hussein-0900683a1" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://tryhackme.com/p/HassanH" target="_blank" rel="noopener">TryHackMe</a>
     </div>
+    <div class="foot"><span>Hassan Al Hussein, 2026</span><a href="#top">Back to top</a></div>
   </div>
 </section>
-
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>Hassan Al Hussein, 2026</span>
-    <a href="#top">Back to top <i class="ph ph-arrow-up" aria-hidden="true"></i></a>
-  </div>
-</footer>
-
 <script>
+  const $ = id => document.getElementById(id);
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+
   // note count: counted live from the notes repo (every .md file except READMEs).
   // If GitHub can't be reached, the number typed into the page stays.
   fetch('https://api.github.com/repos/hassan-huss/cybersecurity/git/trees/main?recursive=1')
@@ -909,60 +590,151 @@
   // tell screen readers which links open a new tab
   document.querySelectorAll('a[target="_blank"]').forEach(a => {
     const s = document.createElement('span');
-    s.className = 'sr';
-    s.textContent = ' (opens in a new tab)';
+    s.className = 'sr'; s.textContent = ' (opens in a new tab)';
     a.appendChild(s);
   });
 
-  // vulnerability tabs (arrow keys, Home and End move between tabs)
-  const tabs = [...document.querySelectorAll('.tab')];
-  const selectTab = tab => {
-    tabs.forEach(t => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
+  // theme switch
+  const root = document.documentElement, themeBtn = document.querySelector('.theme-btn');
+  const setTheme = t => {
+    root.dataset.theme = t;
+    themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+    themeBtn.setAttribute('aria-label', t === 'dark' ? 'Light mode' : 'Dark mode');
+    document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0a4c65' : '#0b5f7d';
   };
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => selectTab(tab));
-    tab.addEventListener('keydown', e => {
-      let next;
-      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
-      else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (e.key === 'Home') next = tabs[0];
-      else if (e.key === 'End') next = tabs[tabs.length - 1];
-      if (!next) return;
-      e.preventDefault();
-      selectTab(next); next.focus();
-    });
+  setTheme(root.dataset.theme);
+  themeBtn.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
   });
 
   // mobile menu
-  const menuBtn = document.querySelector('.menu-btn');
-  const navList = document.getElementById('nav-links');
+  const menuBtn = document.querySelector('.menu-btn'), navList = $('nav-links');
   const setMenu = open => {
     navList.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open);
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    menuBtn.firstElementChild.className = open ? 'ph ph-x' : 'ph ph-list';
+    menuBtn.textContent = open ? 'Close' : 'Menu';
   };
   menuBtn.addEventListener('click', () => setMenu(!navList.classList.contains('open')));
-  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  navList.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && navList.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
 
   // highlight the nav link for the section on screen
   const navLinks = [...navList.querySelectorAll('a')];
   const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    navLinks.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    const a = navLinks.find(l => l.getAttribute('href') === '#' + e.target.id);
+    if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['about', 'experience', 'projects', 'security', 'education', 'contact']
-    .forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+  navLinks.forEach(a => spy.observe($(a.getAttribute('href').slice(1))));
 
-  // reveal on enter (CSS only animates it when motion is allowed)
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // the advisory command draws itself once, checked part first
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); o.disconnect(); } }), { threshold: .5 }).observe($('cmd'));
+
+  // IDOR demo: everything is made up and stays in the page
+  const bookings = {
+    100: ['Omar', 'Blood test', 'Mon 09:30'], 101: ['Nour', 'Skin exam', 'Mon 10:00'],
+    102: ['Sara', 'Check-up', 'Mon 10:30'], 103: ['Karim', 'X-ray', 'Mon 11:00'],
+    104: ['Maya', 'Vaccination', 'Mon 11:30'], 105: ['Rami', 'Follow-up', 'Mon 12:00']
+  };
+  const idIn = $('id-in'), fix = $('fix'), res = $('res');
+  const send = () => {
+    const id = parseInt(idIn.value, 10), b = bookings[id];
+    let state, code, body = '', verdict;
+    if (!b) { state = 'none'; code = '404 Not Found'; verdict = 'No booking has that number. Try 100 to 105.'; }
+    else if (id === 102) { state = 'ok'; code = '200 OK'; verdict = fix.checked ? 'Your own booking still works.' : 'Your own booking. Nothing wrong yet.'; }
+    else if (fix.checked) { state = 'blocked'; code = '403 Forbidden'; verdict = 'Blocked. The server now checks who owns the booking.'; }
+    else { state = 'leak'; code = '200 OK'; verdict = `You just read ${b[0]}'s booking. The server checked that you were signed in, but not that this was yours.`; }
+    if (state === 'ok' || state === 'leak') body = `patient: ${b[0]}\nvisit:   ${b[1]}\ntime:    ${b[2]}`;
+    res.dataset.state = state;
+    res.querySelector('.code').textContent = code;
+    res.querySelector('pre').textContent = body;
+    res.querySelector('.verdict').textContent = verdict;
+    $('rule').classList.toggle('off', !fix.checked);
+  };
+  const step = d => { idIn.value = Math.min(105, Math.max(100, (parseInt(idIn.value, 10) || 102) + d)); send(); };
+  $('id-down').addEventListener('click', () => step(-1));
+  $('id-up').addEventListener('click', () => step(1));
+  idIn.addEventListener('input', send);
+  fix.addEventListener('change', send);
+  send();
+
+  // robot simulation: three sensors in, a turn, drive or pump decision out
+  {
+    const arena = $('arena'), flameEl = $('flame'), water = $('water'), H = 400;
+    let W = 900, bot = { x: 130, y: 285, a: -.5 }, fire = { x: 660, y: 130, heat: 1 };
+    let raf = 0, last = 0, visible = false, woken = false, dragging = false, shown = '';
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+    const drops = Array.from({ length: 12 }, () => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); water.append(c); return c; });
+    const say = t => { if (t !== shown) $('state').textContent = shown = t; };
+
+    const read = () => {
+      const dx = fire.x - bot.x, dy = fire.y - bot.y, d = Math.hypot(dx, dy), rel = wrap(Math.atan2(dy, dx) - bot.a);
+      const s = [-.6, 0, .6].map(o => fire.heat <= 0 ? 0 : Math.round(1023 * Math.max(0, Math.cos((rel - o) * .9)) ** 4 / (1 + (d / 420) ** 2)));
+      return { s, d };
+    };
+    const draw = (s, spraying, t) => {
+      bot.x = clamp(bot.x, 60, W - 60);
+      $('bot').setAttribute('transform', `translate(${bot.x} ${bot.y}) rotate(${bot.a * 180 / Math.PI})`);
+      flameEl.setAttribute('transform', `translate(${fire.x} ${fire.y})`);
+      const flick = calm.matches ? 1 : 1 + Math.sin(t / 90) * .05;
+      $('fire').setAttribute('transform', `scale(${Math.max(0, fire.heat) * (2 - flick)} ${Math.max(0, fire.heat) * flick})`);
+      s.forEach((v, i) => { $('s' + i).textContent = v; $('b' + i).style.transform = `scaleX(${v / 1023})`; });
+      const nx = bot.x + Math.cos(bot.a) * 68, ny = bot.y + Math.sin(bot.a) * 68;
+      drops.forEach((c, i) => {
+        const k = (t / 420 + i / drops.length) % 1, side = Math.sin(i * 2.4) * 12 * k;
+        c.setAttribute('r', spraying ? 3 + k * 3 : 0);
+        c.setAttribute('cx', nx + (fire.x - nx) * k - Math.sin(bot.a) * side);
+        c.setAttribute('cy', ny + (fire.y - ny) * k + Math.cos(bot.a) * side);
+      });
+    };
+    const tick = t => {
+      raf = 0;
+      const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+      const { s, d } = read(), [l, c, r] = s, max = Math.max(l, c, r);
+      let spraying = false;
+      if (max < 25) { bot.a += 2.2 * dt; say('No flame in view. Turning to search.'); }
+      else {
+        const turn = (r - l) / (l + c + r);
+        bot.a += clamp(turn * 6, -2.4, 2.4) * dt;
+        if (Math.abs(turn) > .22) say(turn > 0 ? 'Right sensor is stronger. Turning right.' : 'Left sensor is stronger. Turning left.');
+        else if (d > 165) say('Flame ahead. Driving forward.');
+        else { spraying = true; say('Close enough. Pump on.'); if (!dragging) fire.heat -= dt / 2.2; }
+        if (Math.abs(turn) < .4 && d > 155) { bot.x += Math.cos(bot.a) * 130 * dt; bot.y = clamp(bot.y + Math.sin(bot.a) * 130 * dt, 55, H - 55); }
+        else if (d < 105) { bot.x -= Math.cos(bot.a) * 90 * dt; bot.y = clamp(bot.y - Math.sin(bot.a) * 90 * dt, 55, H - 55); }
+      }
+      draw(read().s, spraying, t);
+      if (fire.heat > 0) run();
+      else { say('Fire out.'); draw([0, 0, 0], false, t); }
+    };
+    const run = () => { if (!raf && visible && woken) raf = requestAnimationFrame(tick); };
+    const wake = () => { if (!raf) last = performance.now(); woken = true; run(); };
+    const place = (x, y) => { fire.x = clamp(x, 45, W - 45); fire.y = clamp(y, 45, H - 45); if (fire.heat < 1) fire.heat = 1; wake(); };
+    const at = e => { const b = arena.getBoundingClientRect(); return [(e.clientX - b.left) * W / b.width, (e.clientY - b.top) * H / b.height]; };
+
+    arena.addEventListener('click', e => { if (!e.target.closest('#flame')) place(...at(e)); });
+    flameEl.addEventListener('pointerdown', e => { dragging = true; flameEl.setPointerCapture(e.pointerId); place(...at(e)); });
+    flameEl.addEventListener('pointermove', e => { if (dragging) place(...at(e)); });
+    ['pointerup', 'pointercancel'].forEach(n => flameEl.addEventListener(n, () => { dragging = false; }));
+    flameEl.addEventListener('keydown', e => {
+      const m = { ArrowLeft: [-30, 0], ArrowRight: [30, 0], ArrowUp: [0, -30], ArrowDown: [0, 30], Enter: [0, 0], ' ': [0, 0] }[e.key];
+      if (m) { e.preventDefault(); place(fire.x + m[0], fire.y + m[1]); }
+    });
+    $('relight').addEventListener('click', () => {
+      let x, y, n = 0;
+      do { x = 60 + Math.random() * (W - 120); y = 60 + Math.random() * (H - 120); } while (Math.hypot(x - bot.x, y - bot.y) < 230 && ++n < 40);
+      place(x, y);
+    });
+    // a narrower floor on phones keeps the robot a readable size
+    const fit = () => {
+      const w = arena.clientWidth < 600 ? 520 : 900;
+      if (w !== W) { fire.x *= w / W; bot.x *= w / W; W = w; arena.setAttribute('viewBox', `0 0 ${W} ${H}`); }
+      draw(read().s, false, 0);
+    };
+    addEventListener('resize', fit); fit();
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && (woken || !calm.matches)) wake(); }, { threshold: .4 }).observe(arena);
+  }
 </script>
 </body>
 </html>
