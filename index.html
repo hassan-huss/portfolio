@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hassan Al Hussein | Computer Engineering Student, Cybersecurity</title>
-<meta name="description" content="Computer Engineering student at LIU focused on web application security. Credited reporter of a High-severity advisory in ssh-mcp-pro, former Software Engineering Intern at TechTalks, and builder of an Arduino firefighting robot.">
+<meta name="description" content="Portfolio of Hassan Al Hussein, a computer engineering student at LIU in Lebanon who is into web security. Security advisory, internship work, labs and a robot project.">
 <meta name="author" content="Hassan Al Hussein">
 <meta name="theme-color" content="#0b5f7d">
 <link rel="canonical" href="https://hassan-huss.github.io/portfolio/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://hassan-huss.github.io/portfolio/">
 <meta property="og:site_name" content="Hassan Al Hussein">
-<meta property="og:title" content="Hassan Al Hussein | Cybersecurity and Software Engineering">
-<meta property="og:description" content="Computer Engineering student at LIU. A published security advisory, a software engineering internship, and a firefighting robot you can try in the page.">
+<meta property="og:title" content="Hassan Al Hussein | Computer Engineering Student, Cybersecurity">
+<meta property="og:description" content="Computer engineering student at LIU in Lebanon, focused on web security.">
 <meta property="og:image" content="https://hassan-huss.github.io/portfolio/qcare-dashboard-desktop.jpg">
 <meta property="og:image:alt" content="The QCare doctor dashboard Hassan built during his internship">
 <meta property="profile:first_name" content="Hassan">
@@ -215,7 +215,6 @@
   details img{margin-top:14px;background:#fff}
 
   /* labs */
-  .idea{font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:650;font-stretch:110%;line-height:1.3;letter-spacing:-.01em;max-width:34em;margin:40px 0;padding-left:22px;border-left:8px solid var(--yellow)}
   .notes{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
   .notes article{padding:26px 0;border-top:1px solid var(--line)}
   .notes p{margin:8px 0 10px;color:var(--ink-2)}
@@ -297,7 +296,7 @@
     <div class="hero-text">
       <h1>Hassan Al Hussein</h1>
       <p class="role">Computer engineering student focused on web security</p>
-      <p>I reported a High-severity flaw in an open-source SSH tool, now published and fixed. Before that I spent an internship on the defending side, building sign-in, password and access-control features for a clinic booking app.</p>
+      <p>In November 2026, a high-severity bug I reported in an open-source SSH tool was fixed and published. Before that I interned at TechTalks, where I worked on login, passwords and access control for a clinic booking app.</p>
       <div class="ctas">
         <a class="btn btn-main" href="#advisory">See the advisory</a>
         <a class="btn btn-line" href="Hassan_Al_Hussein-CV.pdf" target="_blank" rel="noopener">Open my CV</a>
@@ -311,8 +310,8 @@
     </div>
 
     <div class="demo" role="group" aria-labelledby="demo-h">
-      <h2 id="demo-h">Read someone else's booking</h2>
-      <p>You're signed in as <b>Sara</b>, and booking 102 is yours. Change the number.</p>
+      <h2 id="demo-h">IDOR demo</h2>
+      <p>You're logged in as <b>Sara</b> and your booking is number 102. Try changing the number.</p>
       <div class="req">
         <span>GET /bookings/</span>
         <span class="stepper">
@@ -326,36 +325,36 @@
         <pre>patient: Sara
 visit:   Check-up
 time:    Mon 10:30</pre>
-        <p class="verdict">Your own booking. Nothing wrong yet.</p>
+        <p class="verdict">This is your own booking.</p>
       </div>
       <label class="fix"><input type="checkbox" role="switch" id="fix">Turn on the ownership check</label>
       <p class="rule off" id="rule">if (booking.owner !== session.user) return 403</p>
-      <p class="more">This bug is called IDOR. The demo runs in your browser with made-up data. <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/IDOR/IDOR.md" target="_blank" rel="noopener">Read my IDOR note</a>.</p>
+      <p class="more">The data is made up and the demo only runs in your browser. <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/IDOR/IDOR.md" target="_blank" rel="noopener">Read my IDOR notes</a>.</p>
     </div>
   </div>
   <div class="strip">
     <dl class="wrap">
       <div><dt>Looking for</dt><dd>A cybersecurity internship, ideally in AppSec or web pentesting</dd></div>
       <div><dt>Studying</dt><dd>B.S. Computer Engineering at LIU, GPA&nbsp;3.8</dd></div>
-      <div><dt>Practising</dt><dd>Top 1% on TryHackMe worldwide</dd></div>
+      <div><dt>TryHackMe</dt><dd>Top 1% worldwide</dd></div>
     </dl>
   </div>
 </div>
 
 <section id="advisory" aria-labelledby="adv-h">
   <div class="wrap">
-    <h2 id="adv-h">My first published advisory</h2>
-    <p class="intro">ssh-mcp-pro lets AI assistants run commands on servers over SSH. An administrator can limit them to approved commands. I reported a way around that limit.</p>
+    <h2 id="adv-h">My first security advisory</h2>
+    <p class="intro">ssh-mcp-pro is a tool that lets AI assistants run commands on servers over SSH. Admins can set a list of allowed commands, and I reported a way to get around it.</p>
 
     <div class="cmd" id="cmd">
       <code>git </code><code>status; whoami</code>
-      <p>Checked</p><p>Never checked, and it still ran</p>
+      <p>Checked</p><p>Not checked, but still ran</p>
     </div>
 
     <div class="two">
       <div>
-        <p>With a rule like <code>^git</code>, the tool only confirmed that a command <em>started</em> with "git". It then passed the whole line to a shell, where a semicolon starts a second command. A client limited to git could run anything the SSH user could.</p>
-        <p>It affects setups that rely on the command allowlist. Version 1.7.3 fixes it.</p>
+        <p>If the rule was <code>^git</code>, the tool only checked that the command started with "git" and then sent the whole line to a shell. A semicolon starts a new command in a shell, so someone who was only allowed to use git could run anything the SSH user could.</p>
+        <p>Only setups that use the command allowlist are affected. It was fixed in version 1.7.3.</p>
         <p class="soft">I used AI assistance in this research.</p>
         <a class="btn btn-main" href="https://github.com/oaslananka/ssh-mcp-pro/security/advisories/GHSA-qr5m-3x24-h69p" target="_blank" rel="noopener">Read the advisory on GitHub</a>
       </div>
@@ -375,16 +374,16 @@ time:    Mon 10:30</pre>
   <div class="wrap">
     <h2 id="exp-h">Software Engineering Intern at TechTalks</h2>
     <p class="when">August to October 2026, remote, Java/Spring Boot track</p>
-    <p class="intro">Five interns built QCare, a web app where patients book clinic visits and follow a live queue. I worked across React, Spring Boot and MySQL.</p>
+    <p class="intro">I was one of five interns who built QCare, a web app where patients can book clinic visits and follow the queue live. I worked on the React frontend as well as the Spring Boot and MySQL backend.</p>
 
     <ul class="work" id="projects">
-      <li><h3>Sign-in</h3><p>Phone-and-password sign-in with BCrypt hashes and JWT sessions. Registration ignores any role the client sends, so asking to be a receptionist still creates a patient.</p></li>
-      <li><h3>Password changes</h3><p>Change-password for users, and a forced change at first login for staff. Tests cover wrong, weak and reused passwords, and check that the old one stops working.</p></li>
-      <li><h3>Access tests</h3><p>Tests for every admin endpoint, by role, expecting 401 or 403. They caught real bugs, which I fixed: a sign-in response that revealed whether a removed account had existed, and a way to lock out the last admin.</p></li>
-      <li><h3>CI pipeline</h3><p>A GitHub Actions workflow that lints and builds the React frontend and runs the backend tests on every pull request, so broken code shows up before review.</p></li>
-      <li><h3>Doctor dashboard</h3><p>The whole page in React: the patient in the chair, the waiting queue with estimated times, today's appointments and patient history. It collapses to one column on phones.</p></li>
-      <li><h3>Rescheduling</h3><p>Moving an appointment to a new time, from the Spring Boot endpoint to the React screens.</p></li>
-      <li><h3>Working in a team</h3><p>Every change went through a pull request and code review on GitHub. We planned sprints in Jira and kept docs in Notion. I also contributed customer interviews and competitor research.</p></li>
+      <li><h3>Login</h3><p>I built login with a phone number and password, using BCrypt and JWT. If someone tries to register as a receptionist by changing the request, they still get a normal patient account.</p></li>
+      <li><h3>Password changes</h3><p>Users can change their password, and staff have to change theirs the first time they log in. I also tested it with wrong, weak and reused passwords.</p></li>
+      <li><h3>Access tests</h3><p>I wrote tests that call every admin endpoint with each role to make sure the wrong ones get a 401 or 403. While doing this I found and fixed a few bugs. One was a login response that showed whether a removed account had existed, and another could lock out the last admin.</p></li>
+      <li><h3>CI</h3><p>I set up GitHub Actions to lint and build the frontend and run the backend tests on every pull request.</p></li>
+      <li><h3>Doctor dashboard</h3><p>I built this page in React. It shows the doctor the current patient, who is waiting and for how long, today's appointments and each patient's history. It works on phones too.</p></li>
+      <li><h3>Rescheduling</h3><p>I added rescheduling for patients and reception, both the API and the screens.</p></li>
+      <li><h3>Teamwork</h3><p>We used Jira for sprints, Notion for docs and GitHub pull requests for code review. I also helped with customer interviews and competitor research.</p></li>
     </ul>
     <div class="row" style="margin-top:28px">
       <a class="btn" href="https://github.com/HDAW96/techtalks-qcare" target="_blank" rel="noopener">View the QCare code</a>
@@ -395,15 +394,15 @@ time:    Mon 10:30</pre>
         <img src="qcare-dashboard-desktop.jpg" width="1182" height="674" alt="QCare doctor dashboard on desktop: the patient in the chair with ticket K-7, a View history button, and the waiting queue with estimated times" loading="lazy">
         <img src="qcare-dashboard-phone.png" width="475" height="843" alt="The same doctor dashboard on a phone, with the cards stacked in one column" loading="lazy">
       </div>
-      <figcaption>The doctor dashboard on desktop and phone. All names are demo data. Shared with TechTalks' permission.</figcaption>
+      <figcaption>The doctor dashboard on desktop and phone, with demo data. Shared with permission from TechTalks.</figcaption>
     </figure>
   </div>
 </section>
 
 <section id="robot" aria-labelledby="robot-h">
   <div class="wrap">
-    <h2 id="robot-h">A robot that finds fire and puts it out</h2>
-    <p class="intro">My final project for Introduction to Engineering at LIU: a four-wheel Arduino car with three flame sensors and a water pump. Drag the flame and watch the readings change.</p>
+    <h2 id="robot-h">Firefighting robot</h2>
+    <p class="intro">This was my final project for Introduction to Engineering at LIU. It's a four-wheel Arduino car with three flame sensors and a water pump. You can drag the flame below to see how the sensor readings change.</p>
 
     <div class="sim">
       <svg class="arena" id="arena" viewBox="0 0 900 400" role="group" aria-label="Robot simulation seen from above">
@@ -433,7 +432,7 @@ time:    Mon 10:30</pre>
         <p class="state" id="state" aria-live="polite">Waiting. Move the flame to start.</p>
         <button class="btn" type="button" id="relight">Light a new fire</button>
       </div>
-      <p class="soft" style="font-size:.92rem;margin-top:10px">A simplified simulation of the idea, written for this page. It isn't the robot's own firmware.</p>
+      <p class="soft" style="font-size:.92rem;margin-top:10px">This is a simplified version made for this page, not the code that runs on the robot.</p>
     </div>
 
     <div class="robot">
@@ -446,7 +445,7 @@ time:    Mon 10:30</pre>
           <span class="marker" style="left:46%;top:14%" aria-hidden="true">4</span>
           <span class="marker" style="left:34%;top:62%" aria-hidden="true">5</span>
         </div>
-        <figcaption>The real one, finished. I designed the circuit, built the hardware and wrote the C++ firmware.</figcaption>
+        <figcaption>The finished robot. I designed the circuit, built it and wrote the C++ code.</figcaption>
       </figure>
       <div>
         <ol class="legend">
@@ -458,7 +457,7 @@ time:    Mon 10:30</pre>
         </ol>
         <div class="lessons">
           <h3>What I learned</h3>
-          <p>Analog sensors show which way the fire is, not only that there is one. They are also much noisier than any simulation. Running the full circuit in software first caught design mistakes before they reached the hardware.</p>
+          <p>With analog sensors you can tell which direction the fire is in, but the readings were a lot noisier than in the simulation. Simulating the circuit first also helped me catch design mistakes before I built it.</p>
         </div>
         <details>
           <summary>Show the circuit diagram</summary>
@@ -471,39 +470,37 @@ time:    Mon 10:30</pre>
 
 <section id="security" aria-labelledby="sec-h">
   <div class="wrap">
-    <h2 id="sec-h">Security labs, written up</h2>
-    <p class="intro">I practise on TryHackMe and PortSwigger Web Security Academy, and publish my notes. There are <span data-note-count>31</span> on GitHub so far. This is training, not professional testing.</p>
+    <h2 id="sec-h">Security labs</h2>
+    <p class="intro">I practise on TryHackMe and PortSwigger Web Security Academy and put my notes on GitHub (<span data-note-count>75</span> so far). Everything here was done on training labs.</p>
 
-    <p class="idea">SQL injection, XSS and SSRF are the same mistake in three places: untrusted input in a trusted context. IDOR is different. It's a permission check the app never wrote.</p>
-
-    <div class="notes">
+    <div class="notes" style="margin-top:36px">
       <article>
-        <h3>Injection</h3>
-        <p>When a page shows nothing, the database can still answer yes-or-no questions. I rebuilt a password from a "Welcome back" message with Burp Intruder, and confirmed another injection through a DNS lookup.</p>
-        <a href="https://github.com/hassan-huss/cybersecurity/blob/main/Web-Security-Academy/SQL-Injection/Exploiting-blind-SQLi-conditional-responses.md" target="_blank" rel="noopener">Blind SQL injection</a> <a href="https://github.com/hassan-huss/cybersecurity/blob/main/Web-Security-Academy/SQL-Injection/Exploiting-blind-SQLi-out-of-band-OAST.md" target="_blank" rel="noopener">Out-of-band lab</a>
+        <h3>SQL injection</h3>
+        <p>In one lab the page never showed query results, only a "Welcome back" message when the query matched. I used Burp Intruder to get the password one character at a time from that. In another lab I confirmed the injection with a DNS lookup.</p>
+        <a href="https://github.com/hassan-huss/cybersecurity/blob/main/Web-Security-Academy/SQL-Injection/Exploiting-blind-SQLi-conditional-responses.md" target="_blank" rel="noopener">Blind SQLi notes</a> <a href="https://github.com/hassan-huss/cybersecurity/blob/main/Web-Security-Academy/SQL-Injection/Exploiting-blind-SQLi-out-of-band-OAST.md" target="_blank" rel="noopener">Out-of-band notes</a>
       </article>
       <article>
         <h3>Access control</h3>
-        <p>I test with two accounts: take an ID from one, request it as the other. When the missing check is on a write, such as changing an email, it becomes an account takeover.</p>
-        <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/IDOR/IDOR.md#where-idor-vectors-hide" target="_blank" rel="noopener">Where IDOR hides</a>
+        <p>I usually test this with two accounts, by taking an ID from one and requesting it from the other. If the missing check is on something like changing an email, it can lead to account takeover.</p>
+        <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/IDOR/IDOR.md#where-idor-vectors-hide" target="_blank" rel="noopener">IDOR notes</a>
       </article>
       <article>
-        <h3>Server-side requests</h3>
-        <p>A lab filter checked the path before the server tidied it up, so a harmless-looking path became a blocked one. Check the final destination, not the raw text.</p>
-        <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/SSRF/SSRF.md#practical-acme-it-support-avatar-ssrf" target="_blank" rel="noopener">The avatar lab</a>
+        <h3>SSRF</h3>
+        <p>In this lab the filter checked the path before the server normalised it, so I could reach a blocked page using a path that looked fine.</p>
+        <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Vulnerabilities/SSRF/SSRF.md#practical-acme-it-support-avatar-ssrf" target="_blank" rel="noopener">SSRF notes</a>
       </article>
       <article>
         <h3>Recon</h3>
-        <p>Across four lab servers, most findings were defaults nobody had reviewed: versions in headers, directory listings and leftover files. None sent security headers.</p>
-        <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Jr-Penetration-Tester/Web-Application-Security-Fundamentals/Web-Server-Attacks-I.md#cross-cutting-patterns" target="_blank" rel="noopener">Patterns on every server</a>
+        <p>I went through four lab web servers and most of what I found came from default settings, like version numbers in headers, directory listings and leftover files. None of them sent security headers.</p>
+        <a href="https://github.com/hassan-huss/cybersecurity/blob/main/TryHackMe/Jr-Penetration-Tester/Web-Application-Security-Fundamentals/Web-Server-Attacks-I.md#cross-cutting-patterns" target="_blank" rel="noopener">Web server notes</a>
       </article>
     </div>
 
     <h3 style="margin-top:40px">Competitions and rankings</h3>
     <ul class="results">
-      <li><strong>181 of 1,263</strong><span>Hack the Web CTF 2026, run by Peshawar Pentesters. My first live CTF.</span></li>
-      <li><strong>860/1000</strong><span>My score in the Huawei ICT Competition 2026–2027 regional exam, Network Track, after 914/1000 in the preliminary.</span></li>
-      <li><strong>Top 1%</strong><span>of TryHackMe users worldwide. This ranking moves over time.</span></li>
+      <li><strong>181 of 1,263</strong><span>Hack the Web CTF 2026 by Peshawar Pentesters, my first live CTF</span></li>
+      <li><strong>860/1000</strong><span>Huawei ICT Competition 2026–2027 regional exam, Network Track (I got 914/1000 in the preliminary)</span></li>
+      <li><strong>Top 1%</strong><span>on TryHackMe worldwide</span></li>
     </ul>
     <div class="row">
       <a class="btn" href="https://github.com/hassan-huss/cybersecurity" target="_blank" rel="noopener">Read my notes</a>
@@ -555,7 +552,7 @@ time:    Mon 10:30</pre>
           <li><span>Hacker Holidays 2026, all 14 days<code>THM-YCIRVYUMVW</code></span><span>TryHackMe, Aug 2026</span></li>
           <li><span>The Cybersecurity Threat Landscape</span><span>LinkedIn Learning</span></li>
         </ul>
-        <p class="soft" style="font-size:.92rem;margin-top:10px">These are certificates of completion, not industry certifications.</p>
+        <p class="soft" style="font-size:.92rem;margin-top:10px">These are course completion certificates.</p>
       </div>
     </div>
   </div>
@@ -563,8 +560,8 @@ time:    Mon 10:30</pre>
 
 <section id="contact" class="contact" aria-labelledby="contact-h">
   <div class="wrap">
-    <h2 id="contact-h">Have an internship in mind?</h2>
-    <p class="intro">I'm looking for a cybersecurity internship, ideally in AppSec or web pentesting. Email reaches me fastest.</p>
+    <h2 id="contact-h">Contact</h2>
+    <p class="intro">I'm looking for a cybersecurity internship, ideally in AppSec or web pentesting. The best way to reach me is by email.</p>
     <div class="row">
       <a class="btn btn-main" href="mailto:hassanelhussein2090@gmail.com">Email me</a>
       <a href="Hassan_Al_Hussein-CV.pdf" target="_blank" rel="noopener">CV</a>
@@ -646,9 +643,9 @@ time:    Mon 10:30</pre>
     const id = parseInt(idIn.value, 10), b = bookings[id];
     let state, code, body = '', verdict;
     if (!b) { state = 'none'; code = '404 Not Found'; verdict = 'No booking has that number. Try 100 to 105.'; }
-    else if (id === 102) { state = 'ok'; code = '200 OK'; verdict = fix.checked ? 'Your own booking still works.' : 'Your own booking. Nothing wrong yet.'; }
-    else if (fix.checked) { state = 'blocked'; code = '403 Forbidden'; verdict = 'Blocked. The server now checks who owns the booking.'; }
-    else { state = 'leak'; code = '200 OK'; verdict = `You just read ${b[0]}'s booking. The server checked that you were signed in, but not that this was yours.`; }
+    else if (id === 102) { state = 'ok'; code = '200 OK'; verdict = fix.checked ? 'You can still open your own booking.' : 'This is your own booking.'; }
+    else if (fix.checked) { state = 'blocked'; code = '403 Forbidden'; verdict = 'Blocked, because the server now checks who owns the booking.'; }
+    else { state = 'leak'; code = '200 OK'; verdict = `You can see ${b[0]}'s booking, because the server never checks who it belongs to.`; }
     if (state === 'ok' || state === 'leak') body = `patient: ${b[0]}\nvisit:   ${b[1]}\ntime:    ${b[2]}`;
     res.dataset.state = state;
     res.querySelector('.code').textContent = code;
