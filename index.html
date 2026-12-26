@@ -335,7 +335,7 @@ time:    Mon 10:30</pre>
   </div>
   <div class="strip">
     <dl class="wrap">
-      <div><dt>Looking for</dt><dd>A cybersecurity or software engineering internship, remote or in Lebanon</dd></div>
+      <div><dt>Looking for</dt><dd>A cybersecurity or software engineering internship</dd></div>
       <div><dt>Studying</dt><dd>B.S. Computer Engineering at LIU, GPA&nbsp;3.8</dd></div>
       <div><dt>Practising</dt><dd>Top 1% on TryHackMe worldwide</dd></div>
     </dl>
@@ -381,10 +381,14 @@ time:    Mon 10:30</pre>
       <li><h3>Sign-in</h3><p>Phone-and-password sign-in with BCrypt hashes and JWT sessions. Registration ignores any role the client sends, so asking to be a receptionist still creates a patient.</p></li>
       <li><h3>Password changes</h3><p>Change-password for users, and a forced change at first login for staff. Tests cover wrong, weak and reused passwords, and check that the old one stops working.</p></li>
       <li><h3>Access tests</h3><p>Tests for every admin endpoint, by role, expecting 401 or 403. They caught real bugs, which I fixed: a sign-in response that revealed whether a removed account had existed, and a way to lock out the last admin.</p></li>
+      <li><h3>CI pipeline</h3><p>A GitHub Actions workflow that lints and builds the React frontend and runs the backend tests on every pull request, so broken code shows up before review.</p></li>
       <li><h3>Doctor dashboard</h3><p>The whole page in React: the patient in the chair, the waiting queue with estimated times, today's appointments and patient history. It collapses to one column on phones.</p></li>
       <li><h3>Rescheduling</h3><p>Moving an appointment to a new time, from the Spring Boot endpoint to the React screens.</p></li>
       <li><h3>Working in a team</h3><p>Every change went through a pull request and code review on GitHub. We planned sprints in Jira and kept docs in Notion. I also contributed customer interviews and competitor research.</p></li>
     </ul>
+    <div class="row" style="margin-top:28px">
+      <a class="btn" href="https://github.com/HDAW96/techtalks-qcare" target="_blank" rel="noopener">View the QCare code</a>
+    </div>
 
     <figure class="shots">
       <div>
@@ -498,7 +502,7 @@ time:    Mon 10:30</pre>
     <h3 style="margin-top:40px">Competitions and rankings</h3>
     <ul class="results">
       <li><strong>181 of 1,263</strong><span>Hack the Web CTF 2026, run by Peshawar Pentesters. My first live CTF.</span></li>
-      <li><strong>26 points</strong><span>Hacker101 CTF by HackerOne, enough to qualify for private program invitations.</span></li>
+      <li><strong>860/1000</strong><span>My score in the Huawei ICT Competition 2026–2027 regional exam, Network Track, after 914/1000 in the preliminary.</span></li>
       <li><strong>Top 1%</strong><span>of TryHackMe users worldwide. This ranking moves over time.</span></li>
     </ul>
     <div class="row">
@@ -529,7 +533,7 @@ time:    Mon 10:30</pre>
           <div><dt>Security</dt><dd>Burp Suite, Nmap, Gobuster, Metasploit, John the Ripper, hashcat</dd></div>
           <div><dt>Code</dt><dd>Java, Spring Boot, JavaScript, React, SQL, MySQL, Python</dd></div>
           <div><dt>Hardware</dt><dd>Arduino, C++, motor drivers, analog sensors</dd></div>
-          <div><dt>Workflow</dt><dd>Linux, PowerShell, Git, GitHub, Jira, Notion</dd></div>
+          <div><dt>Workflow</dt><dd>Linux, PowerShell, Git, GitHub, GitHub Actions, Jira, Notion</dd></div>
         </dl>
       </div>
       <div>
@@ -560,7 +564,7 @@ time:    Mon 10:30</pre>
 <section id="contact" class="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <h2 id="contact-h">Have an internship in mind?</h2>
-    <p class="intro">I'm looking for cybersecurity or software engineering internships, remote or in Lebanon. Email reaches me fastest.</p>
+    <p class="intro">I'm looking for cybersecurity or software engineering internships. Email reaches me fastest.</p>
     <div class="row">
       <a class="btn btn-main" href="mailto:hassanelhussein2090@gmail.com">Email me</a>
       <a href="Hassan_Al_Hussein-CV.pdf" target="_blank" rel="noopener">CV</a>
